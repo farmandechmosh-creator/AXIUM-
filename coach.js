@@ -483,8 +483,7 @@ function addToggle(){
 }
 addToggle();
 })();
-/* ===== END PART 1/2 — part 2 follows ===== */
-/* ===== AXIUM WHAT-IS PAGE ===== */
+/* ===== END PART 1/2 — part 2 follows ===== *//* ===== AXIUM WHAT-IS PAGE ===== */
 (function(){
 if(window.__ax47)return;window.__ax47=true;
 var pg=document.createElement('div');pg.id='axAbout';
