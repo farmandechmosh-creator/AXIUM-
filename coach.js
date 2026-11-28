@@ -197,3 +197,40 @@ function fix(){
 }
 fix();setInterval(fix,1500);
 })();
+/* ===== AXIUM v67: LIVING HONEST HERO ===== */
+(function(){
+if(window.__ax67)return;window.__ax67=true;
+function txt(el){return (el.textContent||'').trim();}
+var st67=document.createElement('style');
+st67.textContent='#hero{position:relative;overflow:hidden}.ax67aura{position:absolute;inset:-30%;pointer-events:none;background:linear-gradient(120deg,rgba(43,125,255,.12),rgba(0,194,214,.08),rgba(124,92,255,.1),rgba(43,125,255,.12));background-size:300% 300%;animation:ax67aur 14s linear infinite;filter:blur(46px)}.ax67aura i{position:absolute;width:5px;height:5px;border-radius:50%;background:#9cc8ff;box-shadow:0 0 10px #9cc8ff;opacity:.5;animation:ax67float 7s ease-in-out infinite}.ax67aura i:nth-child(2){left:20%;top:30%;animation-delay:1s}.ax67aura i:nth-child(3){left:70%;top:20%;animation-delay:2s}.ax67aura i:nth-child(4){left:80%;top:60%;animation-delay:3s}.ax67aura i:nth-child(5){left:30%;top:75%;animation-delay:4s}.ax67aura i:nth-child(6){left:55%;top:45%;animation-delay:2.5s}#ax67pulse{position:relative;margin:18px auto 0;max-width:420px;background:rgba(13,20,34,.6);border:1px solid rgba(43,125,255,.35);border-radius:20px;padding:14px 16px;backdrop-filter:blur(10px);box-shadow:0 16px 40px rgba(0,0,0,.4),0 0 30px rgba(43,125,255,.12);animation:ax67up .7s .3s cubic-bezier(.34,1.56,.64,1) both}#ax67pulse .ph{color:#7bb5ff;font-size:.6rem;font-weight:900;letter-spacing:2px;text-align:center}#ax67pulse .prow{display:flex;gap:8px;margin-top:10px}#ax67pulse .pc{flex:1;background:rgba(43,125,255,.08);border:1px solid rgba(43,125,255,.25);border-radius:14px;padding:10px;text-align:center}#ax67pulse .pc b{display:block;color:#eef2f7;font-size:1.15rem;font-weight:900}#ax67pulse .pc span{color:#8a94a3;font-size:.58rem}#ax67pulse .pn{color:#8a94a3;font-size:.64rem;text-align:center;margin-top:10px;line-height:1.6}#enter-dashboard{animation:ax67cta 2.4s ease-out infinite}@keyframes ax67aur{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}@keyframes ax67float{0%,100%{transform:translateY(0)}50%{transform:translateY(-24px)}}@keyframes ax67up{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}@keyframes ax67cta{0%,100%{box-shadow:0 14px 36px rgba(43,125,255,.45),0 0 0 0 rgba(43,125,255,.4)}50%{box-shadow:0 14px 36px rgba(43,125,255,.45),0 0 0 14px rgba(43,125,255,0)}}@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}';
+document.head.appendChild(st67);
+function fix(){
+ var hero=document.getElementById('hero');if(!hero)return;
+ document.querySelectorAll('div,span,p,b,strong').forEach(function(el){if(el.children.length===0&&txt(el)==='AI-Powered Productivity')el.textContent='ON-DEVICE PRODUCTIVITY';});
+ if(!hero.dataset.h67){hero.dataset.h67='1';
+  var hh=hero.querySelector('h1')||hero.querySelector('h2')||hero.querySelector('.hero-title');
+  if(hh)hh.innerHTML='Your day is scattered. <em style="font-style:normal;color:#7bb5ff">AXIUM puts it back together.</em>';
+  var ds=hero.querySelectorAll('.hero-desc');
+  if(ds.length){ds[0].textContent='Tasks, focus timer, calendar, notes and a calm on-device coach — in one home. Every number you see is earned by YOUR real work. No cloud, no account, no tracking.';for(var i=1;i<ds.length;i++)ds[i].style.display='none';}
+  hero.querySelectorAll('.feature h3').forEach(function(h){var p=h.parentNode.querySelector('p');if(!p)return;var t=txt(h);
+   if(t==='On-device Smart Coach')p.textContent='Check-ins and reminders computed on your phone — nothing sent, nothing sold.';
+   if(t==='Powerful Tools')p.textContent='Tasks, focus timer, calendar and notes that work offline, in one tap.';
+   if(t==='Private by design')p.textContent='Your data lives in this browser. Export it or erase it anytime.';});
+  var pulse=document.createElement('div');pulse.id='ax67pulse';
+  pulse.innerHTML='<div class="ph">YOUR REAL PULSE · ON THIS DEVICE</div><div class="prow"><div class="pc"><b id="ax67t">0</b><span>tasks done</span></div><div class="pc"><b id="ax67m">0m</b><span>focus</span></div><div class="pc"><b id="ax67s">0</b><span>day streak</span></div></div><div class="pn" id="ax67n"></div>';
+  var anchor=hero.querySelector('.hero-desc')||hh;
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(pulse,anchor.nextSibling);
+  var enter=document.getElementById('enter-dashboard');
+  if(enter&&!document.getElementById('ax67cta')){var c=document.createElement('button');c.id='ax67cta';c.type='button';c.textContent='⬇ Get the app';c.style.cssText='margin:10px auto 0;display:block;padding:12px 22px;border-radius:999px;border:1px solid rgba(63,214,122,.5);background:rgba(22,199,132,.1);color:#7ae8b0;font-weight:800;font-size:.8rem;cursor:pointer';c.onclick=function(){var b=document.getElementById('axInstall');if(b)b.click();};enter.parentNode.insertBefore(c,enter.nextSibling);}
+  if(!hero.querySelector('.ax67aura')){var a=document.createElement('div');a.className='ax67aura';a.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i>';hero.insertBefore(a,hero.firstChild);}
+ }
+ var t=[];try{t=JSON.parse(localStorage.getItem('axium_tasks'))||[]}catch(e){}
+ var done=t.filter(function(x){return x.done;}).length;
+ var min=parseInt(localStorage.getItem('axium_minutes')||'0',10)||0;
+ var st={count:0};try{st=JSON.parse(localStorage.getItem('axium_streak'))||{count:0}}catch(e){}
+ var e1=document.getElementById('ax67t'),e2=document.getElementById('ax67m'),e3=document.getElementById('ax67s'),nn=document.getElementById('ax67n');
+ if(e1)e1.textContent=done;if(e2)e2.textContent=min+'m';if(e3)e3.textContent=st.count||0;
+ if(nn)nn.textContent=(done+min)?'Real work, recorded on this device. Keep going 💙':'Start here — your first task makes this pulse come alive.';
+}
+fix();setInterval(fix,2000);
+})();
