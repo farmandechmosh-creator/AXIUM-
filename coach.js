@@ -143,3 +143,30 @@ function wait(){
 }
 wait();
 })();
+/* ===== AXIUM v66: FIX HERO BOX ===== */
+(function(){
+if(window.__ax66)return;window.__ax66=true;
+function fix(){
+ var s=document.getElementById('axSheet65');
+ if(!s){setTimeout(fix,800);return;}
+ var hero=s.querySelector('.hero');
+ if(hero&&!hero.dataset.f66){
+  hero.dataset.f66='1';
+  hero.setAttribute('style','margin:14px 2px 0;text-align:left;background:transparent;height:auto;min-height:0;max-height:none');
+  var hh=hero.querySelector('h');
+  if(hh){var d=document.createElement('div');d.innerHTML=hh.innerHTML;d.setAttribute('style','color:#eef2f7;font-size:1.02rem;font-weight:900;line-height:1.5');hero.replaceChild(d,hh);}
+  var hp=hero.querySelector('p');
+  if(hp){hp.setAttribute('style','color:#9aa4b3;font-size:.74rem;line-height:1.8;margin:8px 0 0');}
+ }
+ var card=s.querySelector('.card');
+ if(card){
+  Array.prototype.forEach.call(card.children,function(el){
+   if(el===card.firstChild)return;
+   if(el.offsetHeight>520&&el.className!=='card'){
+    el.style.height='auto';el.style.minHeight='0';el.style.background='transparent';
+   }
+  });
+ }
+}
+fix();setInterval(fix,1500);
+})();
