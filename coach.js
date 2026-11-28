@@ -103,3 +103,24 @@ Storage.prototype.setItem=function(k,v){try{if(/axium_(accounts|users|prefs|prof
 try{if(localStorage.getItem('ax61mig')!=='1'){['axium_accounts','axium_users','axium_prefs','axium_profile'].forEach(function(k){var raw=localStorage.getItem(k);if(!raw)return;try{var clean=function(x){if(typeof x==='string')return x.replace(/[<>]/g,'');if(Array.isArray(x))return x.map(clean);if(x&&typeof x==='object'){for(var key in x)x[key]=clean(x[key]);}return x;};localStorage.setItem(k,JSON.stringify(clean(JSON.parse(raw))));}catch(e){}});localStorage.setItem('ax61mig','1');}}catch(e){}
 function a11y(){document.querySelectorAll('button').forEach(function(b){var t=(b.textContent||'').trim();if((t==='✕'||t==='X'||t==='×')&&!b.getAttribute('aria-label'))b.setAttribute('aria-label','Close');});}
 a11y();setInterval(a11y,2000);})();
+/* AXIUM INSTALL BUTTON (honest) */
+(function(){
+if(window.__axInstBtn)return;window.__axInstBtn=true;
+function wait(){
+ if(!document.body){setTimeout(wait,300);return;}
+ if(document.getElementById('axInstall'))return;
+ var st=document.createElement('style');
+ st.textContent='#axInstall{position:fixed;left:16px;bottom:20px;z-index:99999;display:none;align-items:center;gap:8px;padding:13px 18px;border-radius:999px;border:1px solid rgba(63,214,122,.5);background:linear-gradient(135deg,#123524,#0d2b1c);color:#7ae8b0;font-weight:800;font-size:.8rem;cursor:pointer;box-shadow:0 10px 26px rgba(63,214,122,.25)}';
+ document.head.appendChild(st);
+ var b=document.createElement('button');b.id='axInstall';b.type='button';b.innerHTML='⬇ <b>Install AXIUM</b>';
+ document.body.appendChild(b);
+ window.addEventListener('appinstalled',function(){window.__axInstalled=true;b.style.display='none';});
+ function fix(){
+  if(window.__axInstalled)return;
+  var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  if(!standalone)b.style.display='flex';
+ }
+ setTimeout(fix,2500);setInterval(fix,1000);
+}
+wait();
+})();
