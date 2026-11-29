@@ -197,3 +197,19 @@ function fix(){
 }
 fix();setInterval(fix,1500);
 })();
+/* ===== AXIUM v68: GLOWING BORDER RUNNER ===== */
+(function(){
+if(window.__ax68)return;window.__ax68=true;
+var st=document.createElement('style');
+st.textContent='#hero{position:relative}#ax68ring{position:absolute;inset:6px;border-radius:22px;border:1px solid rgba(123,181,255,.18);box-shadow:inset 0 0 26px rgba(43,125,255,.14),0 0 26px rgba(43,125,255,.12);pointer-events:none;z-index:3}#ax68frame{position:absolute;inset:6px;border-radius:22px;pointer-events:none;z-index:4;padding:2px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}#ax68frame i{position:absolute;inset:-45%;background:conic-gradient(from 0deg,transparent 0 290deg,rgba(123,181,255,.15) 310deg,#7bb5ff 340deg,#00c2d6 352deg,transparent 360deg);animation:ax68spin 5s linear infinite;filter:drop-shadow(0 0 7px #7bb5ff)}#ax68frame i.b{background:conic-gradient(from 180deg,transparent 0 300deg,rgba(0,194,214,.15) 320deg,#00c2d6 345deg,#7bb5ff 355deg,transparent 360deg);animation:ax68spin 7s linear infinite reverse;filter:drop-shadow(0 0 7px #00c2d6)}@keyframes ax68spin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion: reduce){#ax68frame i{animation:none}}';
+document.head.appendChild(st);
+function fix(){
+ var hero=document.getElementById('hero');
+ if(!hero){setTimeout(fix,800);return;}
+ if(document.getElementById('ax68frame'))return;
+ var ring=document.createElement('div');ring.id='ax68ring';
+ var fr=document.createElement('div');fr.id='ax68frame';fr.innerHTML='<i></i><i class="b"></i>';
+ hero.appendChild(ring);hero.appendChild(fr);
+}
+fix();
+})();
