@@ -234,3 +234,24 @@ function kill(){
 }
 kill();setInterval(kill,2000);
 })();
+/* ===== AXIUM v70: KILL OLD FRAME FOR GOOD ===== */
+(function(){
+if(window.__ax70)return;window.__ax70=true;
+var st=document.createElement('style');
+st.textContent='.ax70dead,.ax70dead::before,.ax70dead::after{display:none!important;border:none!important;background:none!important;box-shadow:none!important}#hero::before,#hero::after{border:none!important;background:none!important;box-shadow:none!important}';
+document.head.appendChild(st);
+function kill(){
+ var hero=document.getElementById('hero');
+ if(!hero){setTimeout(kill,800);return;}
+ var H=hero.offsetHeight,W=hero.offsetWidth;
+ Array.prototype.forEach.call(hero.children,function(el){
+  if(el.id==='ax68ring'||el.id==='ax68frame'||el.id==='ax67pulse'||el.id==='ax67cta')return;
+  if(el.classList.contains('ax70dead'))return;
+  var empty=!el.textContent.trim()&&el.childElementCount===0;
+  var big=el.offsetHeight>H*0.6&&el.offsetWidth>W*0.85;
+  var cs=window.getComputedStyle(el);
+  if(empty&&big&&cs.position==='absolute'){el.classList.add('ax70dead');}
+ });
+}
+kill();setInterval(kill,2000);
+})();
