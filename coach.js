@@ -255,10 +255,3 @@ function kill(){
 }
 kill();setInterval(kill,2000);
 })();
-/* ===== AXIUM v73: REMOVE GLOW-BORDER ===== */
-(function(){
-if(window.__ax73)return;window.__ax73=true;
-var st=document.createElement('style');
-st.textContent='#glow-border,#glow-border::before,#glow-border::after{display:none!important}';
-document.head.appendChild(st);
-})();
