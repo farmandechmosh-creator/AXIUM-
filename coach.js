@@ -213,3 +213,24 @@ function fix(){
 }
 fix();
 })();
+/* ===== AXIUM v69: REMOVE OLD HERO FRAME ===== */
+(function(){
+if(window.__ax69)return;window.__ax69=true;
+var st=document.createElement('style');
+st.textContent='#hero{border:none!important;outline:none!important}#hero::before,#hero::after{border:none!important;box-shadow:none!important}#hero .hero-frame,#hero .frame,#hero .corners,#hero .edge,#hero .border,#heroFrame{display:none!important}';
+document.head.appendChild(st);
+function kill(){
+ var hero=document.getElementById('hero');
+ if(!hero){setTimeout(kill,800);return;}
+ var H=hero.offsetHeight,W=hero.offsetWidth;
+ Array.prototype.forEach.call(hero.children,function(el){
+  if(el.id==='ax68ring'||el.id==='ax68frame'||el.id==='ax67pulse'||el.id==='ax67cta')return;
+  var empty=!el.textContent.trim()&&el.childElementCount===0;
+  var big=el.offsetHeight>H*0.6&&el.offsetWidth>W*0.85;
+  var cs=window.getComputedStyle(el);
+  var hasBorder=parseFloat(cs.borderTopWidth)>0||parseFloat(cs.borderLeftWidth)>0;
+  if(empty&&big&&hasBorder&&cs.position==='absolute'){el.style.display='none';}
+ });
+}
+kill();setInterval(kill,2000);
+})();
