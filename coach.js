@@ -255,3 +255,10 @@ function kill(){
 }
 kill();setInterval(kill,2000);
 })();
+/* ===== AXIUM v71: ATTRIBUTE FRAME KILL ===== */
+(function(){
+if(window.__ax71)return;window.__ax71=true;
+var st=document.createElement('style');
+st.textContent='#hero [class*="corner"],#hero [id*="corner"],#hero [class*="frame"],#hero [id*="frame"],#hero [class*="bracket"],#hero [id*="bracket"],#hero [class*="edge"],#hero [id*="edge"]{display:none!important}#hero [class*="corner"]::before,#hero [class*="corner"]::after,#hero [class*="frame"]::before,#hero [class*="frame"]::after{display:none!important}';
+document.head.appendChild(st);
+})();
