@@ -262,3 +262,26 @@ var st=document.createElement('style');
 st.textContent='#flash{border:none!important;box-shadow:none!important}';
 document.head.appendChild(st);
 })();
+/* ===== AXIUM v76: LINE SUSPECTS ===== */
+(function(){
+if(window.__ax76)return;window.__ax76=true;
+function run(){
+ var hero=document.getElementById('hero');
+ if(!hero||hero.offsetHeight===0){setTimeout(run,1000);return;}
+ var out=[];
+ document.querySelectorAll('body *').forEach(function(el){
+  if(el.id==='ax68ring'||el.id==='ax68frame')return;
+  var empty=!el.textContent.trim()&&el.childElementCount===0;
+  if(!empty)return;
+  var cs=getComputedStyle(el);
+  if(cs.position!=='absolute'&&cs.position!=='fixed')return;
+  if(el.offsetHeight<hero.offsetHeight*0.5)return;
+  var bg=cs.backgroundImage!=='none'?cs.backgroundImage.slice(0,40):(cs.backgroundColor!=='rgba(0, 0, 0, 0)'?cs.backgroundColor:'-');
+  var bw=cs.borderTopWidth;
+  var bs=cs.boxShadow!=='none'?'BS':'-';
+  out.push((el.id||el.className||el.tagName)+' | bg:'+bg+' | b:'+bw+' '+bs);
+ });
+ alert('LINES SUSPECTS:\n'+(out.slice(0,5).join('\n')||'none'));
+}
+setTimeout(run,4500);
+})();
