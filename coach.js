@@ -255,3 +255,10 @@ function kill(){
 }
 kill();setInterval(kill,2000);
 })();
+/* ===== AXIUM v75: NEUTER FLASH BORDER ===== */
+(function(){
+if(window.__ax75)return;window.__ax75=true;
+var st=document.createElement('style');
+st.textContent='#flash{border:none!important;box-shadow:none!important}';
+document.head.appendChild(st);
+})();
