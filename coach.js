@@ -249,3 +249,18 @@ var st=document.createElement('style');
 st.textContent='#glow-border,#glow-border::before,#glow-border::after{display:none!important}#flash{border:none!important;box-shadow:none!important}.axe-blue::before{background:none!important}#ax68ring{border:none!important}#hero{border:none!important;outline:none!important}#hero::before,#hero::after{border:none!important;box-shadow:none!important}';
 document.head.appendChild(st);
 })();
+/* ===== AXIUM v82: COACH ICON SWAP ===== */
+(function(){
+if(window.__ax82)return;window.__ax82=true;
+var BELL='<svg id="ax82ico" viewBox="0 0 24 24" style="width:46px;height:46px;filter:drop-shadow(0 0 10px rgba(123,181,255,.55))"><path d="M12 4a5 5 0 0 1 5 5v3.2l1.6 2.8H5.4L7 12.2V9a5 5 0 0 1 5-5z" fill="none" stroke="#7bb5ff" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 18.5a2 2 0 0 0 4 0" stroke="#00c2d6" stroke-width="1.6" stroke-linecap="round"/><path d="M12 2.2v1.4" stroke="#3fd67a" stroke-width="1.6" stroke-linecap="round"/></svg>';
+function fix(){
+ document.querySelectorAll('.feature h3').forEach(function(h){
+  if(h.textContent.trim()!=='On-device Smart Coach')return;
+  var card=h.closest('.feature')||h.parentNode;
+  if(!card||card.querySelector('#ax82ico'))return;
+  var ic=card.querySelector('svg')||card.querySelector('img')||card.querySelector('.feature-icon');
+  if(ic)ic.outerHTML=BELL;
+ });
+}
+fix();setInterval(fix,1500);
+})();
