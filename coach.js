@@ -285,3 +285,10 @@ function run(){
 }
 setTimeout(run,4500);
 })();
+/* ===== AXIUM v77: RING WITHOUT LINE ===== */
+(function(){
+if(window.__ax77)return;window.__ax77=true;
+var st=document.createElement('style');
+st.textContent='#ax68ring{border:none!important}';
+document.head.appendChild(st);
+})();
