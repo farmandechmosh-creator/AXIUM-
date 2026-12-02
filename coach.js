@@ -264,3 +264,21 @@ function fix(){
 }
 fix();setInterval(fix,1500);
 })();
+/* ===== AXIUM v83: AI CHIP ICON ===== */
+(function(){
+if(window.__ax83)return;window.__ax83=true;
+var AI='<svg id="ax83ico" viewBox="0 0 24 24" style="width:46px;height:46px;filter:drop-shadow(0 0 10px rgba(123,181,255,.55))"><rect x="6" y="6" width="12" height="12" rx="3.2" fill="none" stroke="#7bb5ff" stroke-width="1.6"/><path d="M9.5 3.2v2.8M14.5 3.2v2.8M9.5 18v2.8M14.5 18v2.8M3.2 9.5h2.8M3.2 14.5h2.8M18 9.5h2.8M18 14.5h2.8" stroke="#00c2d6" stroke-width="1.4" stroke-linecap="round"/><path d="M12 12l-2.4-2.4M12 12l2.4-2.4M12 12l-2.4 2.4M12 12l2.4 2.4" stroke="#7bb5ff" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.7" fill="#3fd67a"/><circle cx="9.6" cy="9.6" r=".9" fill="#7bb5ff"/><circle cx="14.4" cy="9.6" r=".9" fill="#7bb5ff"/><circle cx="9.6" cy="14.4" r=".9" fill="#7bb5ff"/><circle cx="14.4" cy="14.4" r=".9" fill="#7bb5ff"/></svg>';
+function fix(){
+ if(document.getElementById('ax83ico'))return;
+ var old=document.getElementById('ax82ico');
+ if(old){old.outerHTML=AI;return;}
+ var card=null;
+ document.querySelectorAll('.feature h3').forEach(function(h){
+  if(h.textContent.trim()==='On-device Smart Coach')card=h.closest('.feature')||h.parentNode;
+ });
+ if(!card)return;
+ var ic=card.querySelector('svg');
+ if(ic)ic.outerHTML=AI;
+}
+fix();setInterval(fix,1500);
+})();
