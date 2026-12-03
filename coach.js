@@ -242,19 +242,24 @@ var st=document.createElement('style');
 st.textContent='.axe-blue::before{background:none!important}';
 document.head.appendChild(st);
 })();
-/* ===== AXIUM v85: NEON BRAIN CIRCUIT ICON ===== */
+/* ===== AXIUM v86: LIVING 3D AI CORE ===== */
 (function(){
-if(window.__ax85)return;window.__ax85=true;
-var AI='<svg id="ax85ico" viewBox="0 0 64 44" style="width:66px;height:46px;filter:drop-shadow(0 0 12px rgba(77,163,255,.65))"><path d="M31 8a7 7 0 0 0-7 6 6 6 0 0 0-4 6 6 6 0 0 0 4 6 7 7 0 0 0 7 6z" fill="none" stroke="#4da3ff" stroke-width="1.7" stroke-linecap="round"/><path d="M33 8a7 7 0 0 1 7 6 6 6 0 0 1 4 6 6 6 0 0 1-4 6 7 7 0 0 1 7 6z" fill="none" stroke="#4da3ff" stroke-width="1.7" stroke-linecap="round"/><path d="M27 14a3 3 0 0 1 0 5M26 23a3 3 0 0 0 0 5M37 14a3 3 0 0 0 0 5M38 23a3 3 0 0 1 0 5" fill="none" stroke="#4da3ff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/><path d="M20 15h-6M19 22h-7M20 29h-6M44 15h6M45 22h7M44 29h6" stroke="#4da3ff" stroke-width="1.2" stroke-linecap="round"/><circle cx="13" cy="15" r="1.5" fill="#4da3ff"/><circle cx="11" cy="22" r="1.5" fill="#4da3ff"/><circle cx="13" cy="29" r="1.5" fill="#4da3ff"/><circle cx="51" cy="15" r="1.5" fill="#4da3ff"/><circle cx="53" cy="22" r="1.5" fill="#4da3ff"/><circle cx="51" cy="29" r="1.5" fill="#4da3ff"/><rect x="28" y="17" width="8" height="10" rx="2" fill="#06101f" stroke="#00c2d6" stroke-width="1.4"/><text x="32" y="24" text-anchor="middle" font-family="sans-serif" font-size="5" font-weight="900" fill="#7bb5ff">AI</text></svg>';
+if(window.__ax86)return;window.__ax86=true;
+var st=document.createElement('style');
+st.textContent='.axcore{width:100px;height:100px;margin:0 auto;position:relative;perspective:600px;cursor:pointer;-webkit-tap-highlight-color:transparent}.axcore .cube{position:absolute;inset:20px;transform-style:preserve-3d;animation:ax86spin 9s linear infinite}.axcore .f{position:absolute;inset:0;border:1.5px solid rgba(77,163,255,.85);background:rgba(43,125,255,.07);box-shadow:inset 0 0 14px rgba(77,163,255,.35),0 0 10px rgba(77,163,255,.25)}.axcore .f1{transform:translateZ(30px)}.axcore .f2{transform:rotateY(180deg) translateZ(30px)}.axcore .f3{transform:rotateY(90deg) translateZ(30px)}.axcore .f4{transform:rotateY(-90deg) translateZ(30px)}.axcore .f5{transform:rotateX(90deg) translateZ(30px)}.axcore .f6{transform:rotateX(-90deg) translateZ(30px)}.axcore .core{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bfe0ff,#4da3ff 45%,#123c7a 80%);box-shadow:0 0 22px rgba(77,163,255,.8);display:flex;align-items:center;justify-content:center;color:#06101f;font-weight:900;font-size:.72rem;letter-spacing:1px;animation:ax86beat 2.4s ease-in-out infinite;z-index:3}.axcore .ring{position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(0,194,214,.55);box-shadow:0 0 8px rgba(0,194,214,.3)}.axcore .r1{animation:ax86ring 5s linear infinite}.axcore .r2{inset:2px;border-color:rgba(123,181,255,.4);animation:ax86ring 7s linear infinite reverse}.axcore .orb{position:absolute;inset:0;animation:ax86orb 4s linear infinite}.axcore .o2{animation-duration:6s;animation-direction:reverse}.axcore .orb .p{position:absolute;top:-2px;left:50%;width:5px;height:5px;margin-left:-2px;border-radius:50%;background:#7bb5ff;box-shadow:0 0 9px #7bb5ff}.axcore.burst .cube{animation-duration:1.1s}.axcore.burst .core{box-shadow:0 0 44px rgba(123,181,255,1);transform:scale(1.18)}.axcore.blink .core{background:radial-gradient(circle at 35% 30%,#fff,#7bb5ff 50%,#123c7a 85%)}@keyframes ax86spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}@keyframes ax86beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}@keyframes ax86ring{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}@keyframes ax86orb{from{transform:rotate(0)}to{transform:rotate(360deg)}}';
+document.head.appendChild(st);
+var HTML='<div class="axcore" id="ax86core"><div class="cube"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i><i class="f f4"></i><i class="f f5"></i><i class="f f6"></i></div><div class="ring r1"></div><div class="ring r2"></div><div class="orb o1"><i class="p"></i></div><div class="orb o2"><i class="p"></i></div><div class="core">AI</div></div>';
 function fix(){
- if(document.getElementById('ax85ico'))return;
- var old=document.getElementById('ax84ico')||document.getElementById('ax83ico')||document.getElementById('ax82ico');
- if(old){old.outerHTML=AI;return;}
+ if(document.getElementById('ax86core'))return;
  var card=null;
  document.querySelectorAll('.feature h3').forEach(function(h){if(h.textContent.trim()==='On-device Smart Coach')card=h.closest('.feature')||h.parentNode;});
  if(!card)return;
- var ic=card.querySelector('svg');
- if(ic)ic.outerHTML=AI;
+ var old=document.getElementById('ax85ico')||document.getElementById('ax84ico')||card.querySelector('svg');
+ if(!old)return;
+ old.outerHTML=HTML;
+ var c=document.getElementById('ax86core');
+ c.addEventListener('click',function(){c.classList.add('burst');setTimeout(function(){c.classList.remove('burst');},900);if(window.axSfx)window.axSfx('open');});
+ setInterval(function(){c.classList.add('blink');setTimeout(function(){c.classList.remove('blink');},450);},7000);
 }
 fix();setInterval(fix,1500);
 })();
