@@ -263,3 +263,10 @@ function fix(){
 }
 fix();setInterval(fix,1500);
 })();
+/* ===== AXIUM v88: RING LINE KILL (RESTORE) ===== */
+(function(){
+if(window.__ax88)return;window.__ax88=true;
+var st=document.createElement('style');
+st.textContent='#ax68ring{border:none!important}#glow-border,#glow-border::before,#glow-border::after{display:none!important}.axe-blue::before{background:none!important}#flash{border:none!important;box-shadow:none!important}';
+document.head.appendChild(st);
+})();
