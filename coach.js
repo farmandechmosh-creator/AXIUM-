@@ -242,20 +242,13 @@ var st=document.createElement('style');
 st.textContent='.axe-blue::before{background:none!important}';
 document.head.appendChild(st);
 })();
-/* ===== AXIUM v80: FRAME CLEANUP CONSOLIDATED ===== */
+/* ===== AXIUM v85: NEON BRAIN CIRCUIT ICON ===== */
 (function(){
-if(window.__ax80)return;window.__ax80=true;
-var st=document.createElement('style');
-st.textContent='#glow-border,#glow-border::before,#glow-border::after{display:none!important}#flash{border:none!important;box-shadow:none!important}.axe-blue::before{background:none!important}#ax68ring{border:none!important}#hero{border:none!important;outline:none!important}#hero::before,#hero::after{border:none!important;box-shadow:none!important}';
-document.head.appendChild(st);
-})();
-/* ===== AXIUM v84: FINAL AI BRAIN-CHIP ICON ===== */
-(function(){
-if(window.__ax84)return;window.__ax84=true;
-var AI='<svg id="ax84ico" viewBox="0 0 48 48" style="width:52px;height:52px;filter:drop-shadow(0 0 12px rgba(123,181,255,.6))"><path d="M24 9c-4.6 0-7.8 2.7-8.3 6.2-3.3 1-5.7 4.1-5.7 7.8 0 3.7 2.4 6.8 5.7 7.8.5 3.5 3.7 6.2 8.3 6.2s7.8-2.7 8.3-6.2c3.3-1 5.7-4.1 5.7-7.8 0-3.7-2.4-6.8-5.7-7.8C31.8 11.7 28.6 9 24 9z" fill="none" stroke="#7bb5ff" stroke-width="1.7" stroke-linejoin="round"/><path d="M24 9v28" stroke="#7bb5ff" stroke-width="1.2" opacity=".7"/><path d="M19.5 15.5c2 1.2 2 3.3 0 4.5M28.5 15.5c-2 1.2-2 3.3 0 4.5M19.5 28c2 1.2 2 3.3 0 4.5M28.5 28c-2 1.2-2 3.3 0 4.5" fill="none" stroke="#7bb5ff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/><path d="M9 13l-2.2 4H10l-2.2 4M39 13l2.2 4H38l2.2 4" fill="none" stroke="#3fd67a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="19" y="19" width="10" height="10" rx="2.6" fill="#0a0f1a" stroke="#00c2d6" stroke-width="1.5"/><path d="M21.5 16.6v2.4M26.5 16.6v2.4M21.5 29v2.4M26.5 29v2.4M16.6 21.5h2.4M16.6 26.5h2.4M29 21.5h2.4M29 26.5h2.4" stroke="#00c2d6" stroke-width="1.3" stroke-linecap="round"/><text x="24" y="26.6" text-anchor="middle" font-family="sans-serif" font-size="6.2" font-weight="900" fill="#7bb5ff">AI</text></svg>';
+if(window.__ax85)return;window.__ax85=true;
+var AI='<svg id="ax85ico" viewBox="0 0 64 44" style="width:66px;height:46px;filter:drop-shadow(0 0 12px rgba(77,163,255,.65))"><path d="M31 8a7 7 0 0 0-7 6 6 6 0 0 0-4 6 6 6 0 0 0 4 6 7 7 0 0 0 7 6z" fill="none" stroke="#4da3ff" stroke-width="1.7" stroke-linecap="round"/><path d="M33 8a7 7 0 0 1 7 6 6 6 0 0 1 4 6 6 6 0 0 1-4 6 7 7 0 0 1 7 6z" fill="none" stroke="#4da3ff" stroke-width="1.7" stroke-linecap="round"/><path d="M27 14a3 3 0 0 1 0 5M26 23a3 3 0 0 0 0 5M37 14a3 3 0 0 0 0 5M38 23a3 3 0 0 1 0 5" fill="none" stroke="#4da3ff" stroke-width="1.2" stroke-linecap="round" opacity=".85"/><path d="M20 15h-6M19 22h-7M20 29h-6M44 15h6M45 22h7M44 29h6" stroke="#4da3ff" stroke-width="1.2" stroke-linecap="round"/><circle cx="13" cy="15" r="1.5" fill="#4da3ff"/><circle cx="11" cy="22" r="1.5" fill="#4da3ff"/><circle cx="13" cy="29" r="1.5" fill="#4da3ff"/><circle cx="51" cy="15" r="1.5" fill="#4da3ff"/><circle cx="53" cy="22" r="1.5" fill="#4da3ff"/><circle cx="51" cy="29" r="1.5" fill="#4da3ff"/><rect x="28" y="17" width="8" height="10" rx="2" fill="#06101f" stroke="#00c2d6" stroke-width="1.4"/><text x="32" y="24" text-anchor="middle" font-family="sans-serif" font-size="5" font-weight="900" fill="#7bb5ff">AI</text></svg>';
 function fix(){
- if(document.getElementById('ax84ico'))return;
- var old=document.getElementById('ax82ico')||document.getElementById('ax83ico');
+ if(document.getElementById('ax85ico'))return;
+ var old=document.getElementById('ax84ico')||document.getElementById('ax83ico')||document.getElementById('ax82ico');
  if(old){old.outerHTML=AI;return;}
  var card=null;
  document.querySelectorAll('.feature h3').forEach(function(h){if(h.textContent.trim()==='On-device Smart Coach')card=h.closest('.feature')||h.parentNode;});
