@@ -270,3 +270,24 @@ var st=document.createElement('style');
 st.textContent='#ax68ring{border:none!important}#glow-border,#glow-border::before,#glow-border::after{display:none!important}.axe-blue::before{background:none!important}#flash{border:none!important;box-shadow:none!important}';
 document.head.appendChild(st);
 })();
+/* ===== AXIUM v92: DIVIDER DETECTIVE ===== */
+(function(){
+if(window.__ax92)return;window.__ax92=true;
+function run(){
+ var W=document.documentElement.clientWidth;
+ var out=[];
+ Array.prototype.forEach.call(document.body.querySelectorAll('*'),function(el){
+  if(el.id&&el.id.indexOf('ax')===0)return;
+  if(el.closest('.feature')||el.closest('.axcore')||el.closest('button')||el.closest('#axSheet65')||el.closest('#axPanel')||el.closest('#dashboard'))return;
+  if(el.textContent.trim())return;
+  if(el.offsetWidth<W*0.55)return;
+  if(el.offsetHeight>60)return;
+  var cs=getComputedStyle(el);
+  if(cs.position==='fixed')return;
+  var pb=getComputedStyle(el,'::before').content,pa=getComputedStyle(el,'::after').content;
+  out.push((el.tagName)+'.'+(el.getAttribute('class')||'-')+'#'+(el.id||'-')+' | h:'+el.offsetHeight+' | k:'+el.children.length+' | ps:'+(pb&&pb!=='none'?'b':'')+(pa&&pa!=='none'?'a':''));
+ });
+ alert('DIVIDER CANDIDATES:\n'+(out.slice(0,6).join('\n')||'none'));
+}
+setTimeout(run,4500);
+})();
