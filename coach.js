@@ -277,3 +277,21 @@ var st=document.createElement('style');
 st.textContent='.deco-divider{position:relative;height:2px!important;background:linear-gradient(90deg,transparent,rgba(123,181,255,.7) 20%,rgba(234,246,255,.95) 50%,rgba(123,181,255,.7) 80%,transparent)!important;box-shadow:0 0 12px rgba(123,181,255,.6),0 0 30px rgba(43,125,255,.35)!important;animation:ax100pulse 2.6s ease-in-out infinite}.deco-divider *{display:none!important}.deco-divider::before{content:"";position:absolute;left:50%;top:50%;width:120px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(255,255,255,.95),rgba(123,181,255,.55) 45%,transparent 75%);filter:blur(1px);box-shadow:0 0 24px rgba(123,181,255,.8);animation:ax101flare 2.6s ease-in-out infinite}.deco-divider::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:4px;transform:translate(-50%,-50%);border-radius:999px;background:#fff;box-shadow:0 0 10px #fff,0 0 26px rgba(123,181,255,.9)}@keyframes ax100pulse{0%,100%{opacity:.85}50%{opacity:1}}@keyframes ax101flare{0%,100%{opacity:.75;transform:translate(-50%,-50%) scaleX(1)}50%{opacity:1;transform:translate(-50%,-50%) scaleX(1.25)}}';
 document.head.appendChild(st);
 })();
+/* ===== AXIUM v102: AI TRANSPARENCY CARD ===== */
+(function(){
+if(window.__ax102)return;window.__ax102=true;
+var st=document.createElement('style');
+st.textContent='.ax102card{display:flex;gap:14px;align-items:flex-start;max-width:520px;margin:18px auto 6px;padding:16px 18px;border-radius:18px;border:1px solid rgba(0,194,214,.35);background:rgba(13,20,34,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);animation:ax102in .7s cubic-bezier(.22,1,.36,1) both,ax102glow 3.2s 1s ease-in-out infinite}.ax102card .sh{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}.ax102card .sh svg{width:34px;height:34px;filter:drop-shadow(0 0 10px rgba(0,194,214,.55))}.ax102card .tx{display:flex;flex-direction:column;gap:4px}.ax102card .tx b{color:#eaf6ff;font-size:.92rem;font-weight:800;line-height:1.5}.ax102card .tx span{color:#9fb6d4;font-size:.8rem;font-weight:600;line-height:1.5}@keyframes ax102in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}@keyframes ax102glow{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 0 rgba(0,194,214,0)}50%{box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 22px 2px rgba(0,194,214,.25)}}';
+document.head.appendChild(st);
+var SHIELD='<svg viewBox="0 0 24 24" fill="none" stroke="#7ee6f2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 L19.5 6 V12 C19.5 16.8 16.3 20.2 12 21.8 C7.7 20.2 4.5 16.8 4.5 12 V6 Z"/><rect x="9.4" y="11.6" width="5.2" height="4.4" rx="1.2"/><path d="M10.6 11.6v-1.2a1.4 1.4 0 0 1 2.8 0v1.2"/></svg>';
+function fix(){
+ var btn=document.getElementById('enter-dashboard');
+ if(!btn){setTimeout(fix,800);return;}
+ if(document.getElementById('ax102card'))return;
+ var card=document.createElement('div');
+ card.id='ax102card';card.className='ax102card';
+ card.innerHTML='<span class="sh">'+SHIELD+'</span><div class="tx"><b>AXIUM AI runs 100% on your device.</b><span>No cloud. No accounts.</span><span>No data leaves your browser.</span></div>';
+ btn.parentNode.insertBefore(card,btn);
+}
+fix();
+})();
