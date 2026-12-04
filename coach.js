@@ -270,10 +270,10 @@ var st=document.createElement('style');
 st.textContent='#ax68ring{border:none!important}#glow-border,#glow-border::before,#glow-border::after{display:none!important}.axe-blue::before{background:none!important}#flash{border:none!important;box-shadow:none!important}';
 document.head.appendChild(st);
 })();
-/* ===== AXIUM v100: DECO DIVIDER → UNIFIED GLOW ===== */
+/* ===== AXIUM v101: DIVIDER FLARE CORE ===== */
 (function(){
-if(window.__ax100)return;window.__ax100=true;
+if(window.__ax101)return;window.__ax101=true;
 var st=document.createElement('style');
-st.textContent='.deco-divider{position:relative;height:2px!important;background:linear-gradient(90deg,transparent,rgba(123,181,255,.85) 25%,#eaf6ff 50%,rgba(123,181,255,.85) 75%,transparent)!important;box-shadow:0 0 14px rgba(123,181,255,.7),0 0 34px rgba(43,125,255,.4)!important;animation:ax100pulse 2.6s ease-in-out infinite}.deco-divider *{display:none!important}.deco-divider::before{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:radial-gradient(circle,#fff,#7bb5ff 45%,transparent 72%);box-shadow:0 0 18px #7bb5ff,0 0 42px rgba(43,125,255,.65);animation:ax100core 2.6s ease-in-out infinite;z-index:2}@keyframes ax100pulse{0%,100%{opacity:.85}50%{opacity:1}}@keyframes ax100core{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}';
+st.textContent='.deco-divider{position:relative;height:2px!important;background:linear-gradient(90deg,transparent,rgba(123,181,255,.7) 20%,rgba(234,246,255,.95) 50%,rgba(123,181,255,.7) 80%,transparent)!important;box-shadow:0 0 12px rgba(123,181,255,.6),0 0 30px rgba(43,125,255,.35)!important;animation:ax100pulse 2.6s ease-in-out infinite}.deco-divider *{display:none!important}.deco-divider::before{content:"";position:absolute;left:50%;top:50%;width:120px;height:14px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(255,255,255,.95),rgba(123,181,255,.55) 45%,transparent 75%);filter:blur(1px);box-shadow:0 0 24px rgba(123,181,255,.8);animation:ax101flare 2.6s ease-in-out infinite}.deco-divider::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:4px;transform:translate(-50%,-50%);border-radius:999px;background:#fff;box-shadow:0 0 10px #fff,0 0 26px rgba(123,181,255,.9)}@keyframes ax100pulse{0%,100%{opacity:.85}50%{opacity:1}}@keyframes ax101flare{0%,100%{opacity:.75;transform:translate(-50%,-50%) scaleX(1)}50%{opacity:1;transform:translate(-50%,-50%) scaleX(1.25)}}';
 document.head.appendChild(st);
 })();
