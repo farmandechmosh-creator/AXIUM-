@@ -270,26 +270,31 @@ var st=document.createElement('style');
 st.textContent='#ax68ring{border:none!important}#glow-border,#glow-border::before,#glow-border::after{display:none!important}.axe-blue::before{background:none!important}#flash{border:none!important;box-shadow:none!important}';
 document.head.appendChild(st);
 })();
-/* ===== AXIUM v94: SMART DIVIDER DETECTIVE ===== */
+/* ===== AXIUM v95: ZERO-HEIGHT DIVIDER HUNT ===== */
 (function(){
-if(window.__ax94)return;window.__ax94=true;
-var SKIP={'welcome-logo':1,'loader-track':1,'loader-fill':1,'logo-mark':1};
+if(window.__ax95)return;window.__ax95=true;
 function scan(tries){
  var W=document.documentElement.clientWidth;
  var out=[];
- Array.prototype.forEach.call(document.body.querySelectorAll('*'),function(el){
+ Array.prototype.forEach.call(document.body.querySelectorAll('div,span,i,b,section,header'),function(el){
   if(el.id&&el.id.indexOf('ax')===0)return;
-  var cls=el.getAttribute('class')||'';
-  if(SKIP[cls])return;
-  if(el.closest('.feature')||el.closest('.axcore')||el.closest('button')||el.closest('#axSheet65')||el.closest('#axPanel')||el.closest('#dashboard'))return;
+  if(el.closest('.feature')||el.closest('.axcore')||el.closest('button')||el.closest('#axSheet65')||el.closest('#axPanel')||el.closest('#dashboard')||el.closest('input'))return;
   if(el.textContent.trim())return;
   if(el.offsetWidth<W*0.55)return;
   var h=el.getBoundingClientRect().height;
-  if(h>60||h===0)return;
+  if(h>60)return;
   var cs=getComputedStyle(el);
   if(cs.position==='fixed')return;
+  var kids=el.children;
+  var kidOk=false;
+  if(kids.length>=1&&kids.length<=6){
+   kidOk=true;
+   for(var i=0;i<kids.length;i++){var kr=kids[i].getBoundingClientRect();if(kr.height>24||kr.width>24){kidOk=false;break;}}
+  }
   var pb=getComputedStyle(el,'::before').content,pa=getComputedStyle(el,'::after').content;
-  out.push((el.tagName)+'.'+(cls||'-')+'#'+(el.id||'-')+' | h:'+Math.round(h)+' | k:'+el.children.length+' | ps:'+(pb&&pb!=='none'?'b':'')+(pa&&pa!=='none'?'a':''));
+  var psOk=(pb&&pb!=='none')||(pa&&pa!=='none');
+  if(!kidOk&&!psOk)return;
+  out.push((el.tagName)+'.'+(el.getAttribute('class')||'-')+'#'+(el.id||'-')+' | h:'+Math.round(h)+' | k:'+kids.length+' | ps:'+(pb&&pb!=='none'?'b':'')+(pa&&pa!=='none'?'a':''));
  });
  if(out.length){alert('DIVIDER CANDIDATES:\n'+out.slice(0,8).join('\n'));}
  else if(tries>0){setTimeout(function(){scan(tries-1);},1000);}
