@@ -295,3 +295,28 @@ function fix(){
 }
 fix();
 })();
+/* ===== AXIUM v103: MAKER IDENTITY CARD ===== */
+(function(){
+if(window.__ax103)return;window.__ax103=true;
+var NAME='Farmande';
+var EMAIL='farmande.chmosh@gmail.com';
+var st=document.createElement('style');
+st.textContent='.ax103{display:flex;gap:16px;align-items:flex-start;max-width:540px;margin:24px auto 10px;padding:18px 20px;border-radius:20px;border:1px solid rgba(0,194,214,.3);background:rgba(13,20,34,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);animation:ax102in .7s cubic-bezier(.22,1,.36,1) both}.ax103 .av{flex:none;width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,#2b7dff,#00c2d6);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:1.4rem;box-shadow:0 8px 22px rgba(43,125,255,.4)}.ax103 .bd{flex:1;display:flex;flex-direction:column;gap:4px}.ax103 .nm{color:#eaf6ff;font-weight:800;font-size:1rem}.ax103 .rl{color:#7bb5ff;font-size:.68rem;font-weight:800;letter-spacing:1.6px;margin-top:2px}.ax103 .st{color:#9fb6d4;font-size:.82rem;line-height:1.7;margin-top:8px}.ax103 .ml{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 16px;border-radius:999px;border:1px solid rgba(0,194,214,.4);background:rgba(0,194,214,.08);color:#7ee6f2;font-size:.74rem;font-weight:700;text-decoration:none;transition:.25s}.ax103 .ml:hover{background:rgba(0,194,214,.18);border-color:rgba(0,194,214,.6)}';
+document.head.appendChild(st);
+function fix(){
+ var btn=document.getElementById('enter-dashboard');
+ if(!btn){setTimeout(fix,800);return;}
+ if(document.getElementById('ax103card'))return;
+ var card=document.createElement('div');
+ card.id='ax103card';card.className='ax103';
+ card.innerHTML='<div class="av">F</div>'
+  +'<div class="bd">'
+  +'<div class="nm">'+NAME+'</div>'
+  +'<div class="rl">CREATOR & DEVELOPER OF AXIUM</div>'
+  +'<div class="st">AXIUM started as a personal tool to protect my own focus and data. It grew into a promise: productivity that never sells your attention. Built independently, no investors, no trackers — just honest software.</div>'
+  +'<a class="ml" href="mailto:'+EMAIL+'">✉ '+EMAIL+'</a>'
+  +'</div>';
+ btn.parentNode.insertBefore(card,btn.nextSibling);
+}
+fix();
+})();
