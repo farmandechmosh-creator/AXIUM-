@@ -337,3 +337,27 @@ function fix(){
 }
 fix();setInterval(fix,1500);
 })();
+/* ===== AXIUM v108: MAKER BAR RESTORE ===== */
+(function(){
+if(window.__ax108)return;window.__ax108=true;
+var NAME='Farmande';
+var EMAIL='farmande.chmosh@gmail.com';
+var st=document.createElement('style');
+st.textContent='.ax108{max-width:520px;margin:14px auto 4px;padding:10px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);display:flex;align-items:center;gap:10px;animation:ax102in .6s cubic-bezier(.22,1,.36,1) both}.ax108 .av{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#2b7dff,#00c2d6);color:#fff;font-weight:900;font-size:.8rem;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 12px rgba(43,125,255,.35)}.ax108 .t1{flex:1;min-width:0;color:#8a94a3;font-size:.68rem;line-height:1.5}.ax108 .t1 b{color:#cfe0ff;font-weight:800}.ax108 .ml{position:relative;display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:12px;border:none;background:linear-gradient(135deg,#00c2d6,#2b7dff);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.5px;text-decoration:none;box-shadow:0 6px 18px rgba(0,194,214,.35),inset 0 1px 0 rgba(255,255,255,.25);overflow:hidden;transition:transform .2s,box-shadow .2s}.ax108 .ml svg{width:13px;height:13px}.ax108 .ml::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:ax108shine 3.2s ease-in-out infinite}.ax108 .ml:active{transform:scale(.95)}@keyframes ax108shine{0%{left:-60%}55%{left:120%}100%{left:120%}}';
+document.head.appendChild(st);
+var MAIL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>';
+function fix(){
+ var btn=document.getElementById('enter-dashboard');
+ if(!btn){setTimeout(fix,800);return;}
+ var old1=document.getElementById('ax104bar'),old2=document.getElementById('ax105bar');
+ if(old1)old1.remove();if(old2)old2.remove();
+ if(document.getElementById('ax108bar'))return;
+ var bar=document.createElement('div');
+ bar.id='ax108bar';bar.className='ax108';
+ bar.innerHTML='<span class="av">F</span>'
+  +'<span class="t1"><b>'+NAME+'</b> — creator & developer of AXIUM. Independent, privacy-first, no trackers.</span>'
+  +'<a class="ml" href="mailto:'+EMAIL+'">'+MAIL+'Support</a>';
+ btn.parentNode.insertBefore(bar,btn.nextSibling);
+}
+fix();
+})();
