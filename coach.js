@@ -361,3 +361,40 @@ function fix(){
 }
 fix();
 })();
+/* ===== AXIUM v109: SCHEMA.ORG IDENTITY ===== */
+(function(){
+if(window.__ax109)return;window.__ax109=true;
+if(document.querySelector('script[type="application/ld+json"][data-axschema]'))return;
+var s=document.createElement('script');
+s.type='application/ld+json';
+s.setAttribute('data-axschema','1');
+s.textContent=JSON.stringify({
+ "@context":"https://schema.org",
+ "@type":"SoftwareApplication",
+ "name":"AXIUM",
+ "applicationCategory":"ProductivityApplication",
+ "operatingSystem":"Web",
+ "description":"The private productivity app that runs 100% on your device. Tasks, focus timer, smart coach and real energy analytics — no account, no cloud, no trackers.",
+ "url":"https://farmandechmosh-creator.github.io/AXIUM-/",
+ "author":{
+  "@type":"Person",
+  "name":"Farmande",
+  "email":"farmande.chmosh@gmail.com"
+ },
+ "offers":{
+  "@type":"Offer",
+  "price":"0",
+  "priceCurrency":"USD"
+ },
+ "featureList":[
+  "100% on-device privacy",
+  "Task manager with priorities",
+  "Focus timer with streak tracking",
+  "Calendar and notes",
+  "Rule-based smart coach"
+ ],
+ "screenshot":"https://farmandechmosh-creator.github.io/AXIUM-/og.png",
+ "inLanguage":["en"]
+});
+document.head.appendChild(s);
+})();
