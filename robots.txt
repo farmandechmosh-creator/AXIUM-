@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://farmandechmosh-creator.github.io/AXIUM-/sitemap.xml
