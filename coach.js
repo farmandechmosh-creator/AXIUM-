@@ -398,3 +398,24 @@ s.textContent=JSON.stringify({
 });
 document.head.appendChild(s);
 })();
+/* ===== AXIUM v110: TRUST FOOTER LINKS ===== */
+(function(){
+if(window.__ax110)return;window.__ax110=true;
+var st=document.createElement('style');
+st.textContent='.ax110-footer{max-width:700px;margin:60px auto 30px;padding:24px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.02);text-align:center;animation:ax102in .6s cubic-bezier(.22,1,.36,1) both}.ax110-footer .links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}.ax110-footer a{color:#7ee6f2;text-decoration:none;font-size:.85rem;font-weight:600;padding:6px 12px;border-radius:8px;background:rgba(0,194,214,.08);border:1px solid rgba(0,194,214,.2);transition:background .2s,border-color .2s}.ax110-footer a:hover{background:rgba(0,194,214,.15);border-color:rgba(0,194,214,.4)}.ax110-footer .copy{color:#5a6577;font-size:.72rem;margin-top:8px}';
+document.head.appendChild(st);
+function fix(){
+ if(document.getElementById('ax110footer'))return;
+ var footer=document.createElement('div');
+ footer.id='ax110footer';
+ footer.className='ax110-footer';
+ footer.innerHTML='<div class="links">'
+  +'<a href="faq.html">FAQ</a>'
+  +'<a href="privacy.html">Privacy</a>'
+  +'<a href="terms.html">Terms</a>'
+  +'</div>'
+  +'<div class="copy">© 2026 Farmande · Built independently · No investors, no ads</div>';
+ document.body.appendChild(footer);
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fix);}else{fix();}
+})();
