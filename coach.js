@@ -311,3 +311,29 @@ function fix(){
 }
 fix();
 })();
+/* ===== AXIUM v107: BRAND VOICE RUNTIME ===== */
+(function(){
+if(window.__ax107)return;window.__ax107=true;
+function setMeta(sel,txt){var m=document.querySelector(sel);if(m)m.setAttribute('content',txt);}
+document.title='AXIUM — Grow with AXIUM. Private productivity, 100% on-device';
+setMeta('meta[name="description"]','Grow with AXIUM — the private productivity app that runs 100% on your device. Tasks, focus, smart coach. Build your future, no cloud, no trackers.');
+setMeta('meta[property="og:title"]','Grow with AXIUM — Private productivity, 100% on-device');
+setMeta('meta[property="og:description"]','Grow with AXIUM. Build your future with private productivity that never leaves your device.');
+function fix(){
+ var ws=document.querySelector('.welcome-subtitle');
+ if(ws)ws.textContent='Grow with AXIUM';
+ var eb=document.querySelector('.eyebrow-badge');
+ if(eb)eb.innerHTML='<span class="badge-dot"></span>GROW WITH AXIUM · BUILD YOUR FUTURE';
+ var ds=document.querySelectorAll('#hero .hero-desc');
+ if(ds.length>=4){
+  ds[3].remove();
+  ds=document.querySelectorAll('#hero .hero-desc');
+  ds[0].textContent='Grow with AXIUM — the private productivity platform that helps you build your future, one focused day at a time.';
+  ds[1].textContent='Tasks, focus timer, smart coach and real energy analytics — all running 100% on your device. No account, no cloud, no trackers.';
+  ds[2].textContent='Built independently by Farmande. No investors, no ads — just honest software that grows with you.';
+ }
+ var fp=document.querySelectorAll('.feature p');
+ if(fp[0])fp[0].textContent='Smart insights that grow with you — computed on your device, never uploaded anywhere.';
+}
+fix();setInterval(fix,1500);
+})();
