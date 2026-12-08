@@ -419,3 +419,10 @@ function fix(){
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fix);}else{fix();}
 })();
+/* ===== AXIUM v111: FOOTER BREATHING ROOM ===== */
+(function(){
+if(window.__ax111)return;window.__ax111=true;
+var st=document.createElement('style');
+st.textContent='.ax110-footer{margin-bottom:120px}';
+document.head.appendChild(st);
+})();
