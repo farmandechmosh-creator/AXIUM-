@@ -426,3 +426,52 @@ var st=document.createElement('style');
 st.textContent='.ax110-footer{margin-bottom:120px}';
 document.head.appendChild(st);
 })();
+/* ===== AXIUM v112: EXPORT / IMPORT BACKUP ===== */
+(function(){
+if(window.__ax112)return;window.__ax112=true;
+var st=document.createElement('style');
+st.textContent='.ax112-row{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:14px;flex-wrap:wrap}.ax112-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;border:1px solid rgba(126,230,242,.25);background:rgba(0,194,214,.06);color:#7ee6f2;font-size:.75rem;font-weight:700;cursor:pointer;transition:background .2s}.ax112-btn:active{transform:scale(.96)}.ax112-note{color:#5a6577;font-size:.68rem;margin-top:8px;text-align:center}';
+document.head.appendChild(st);
+function doExport(){
+ var out={app:'AXIUM',exportedAt:new Date().toISOString(),data:{}};
+ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);out.data[k]=localStorage.getItem(k);}
+ var blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
+ var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='axium-backup-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+function doImport(file){
+ var r=new FileReader();
+ r.onload=function(){
+  try{
+   var obj=JSON.parse(r.result);
+   if(!obj||typeof obj!=='object'||!obj.data){alert('This file is not a valid AXIUM backup.');return;}
+   var n=Object.keys(obj.data).length;
+   if(!confirm('Import '+n+' items? This will REPLACE current AXIUM data on this device.'))return;
+   for(var k in obj.data){localStorage.setItem(k,obj.data[k]);}
+   alert('Backup restored. AXIUM will reload now.');
+   location.reload();
+  }catch(e){alert('Could not read this file: '+e.message);}
+ };
+ r.readAsText(file);
+}
+function fix(){
+ var f=document.getElementById('ax110footer');
+ if(!f){setTimeout(fix,800);return;}
+ if(document.getElementById('ax112row'))return;
+ var row=document.createElement('div');
+ row.id='ax112row';row.className='ax112-row';
+ row.innerHTML='<button class="ax112-btn" id="ax112exp">⬇ Export backup</button><button class="ax112-btn" id="ax112imp">⬆ Import backup</button><input type="file" id="ax112file" accept=".json,application/json" style="display:none">';
+ var note=document.createElement('div');
+ note.className='ax112-note';
+ note.textContent='Your backup file stays on your device — we never see it.';
+ f.appendChild(row);f.appendChild(note);
+ document.getElementById('ax112exp').onclick=doExport;
+ var fi=document.getElementById('ax112file');
+ document.getElementById('ax112imp').onclick=function(){fi.click();};
+ fi.onchange=function(){if(fi.files&&fi.files[0])doImport(fi.files[0]);fi.value='';};
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fix);}else{fix();}
+})();
