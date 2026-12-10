@@ -1,3 +1,21 @@
+/* ===== AXIUM v118: RESTORE 4TH HERO-DESC BEFORE APP BIND ===== */
+(function(){
+if(window.__ax118)return;window.__ax118=true;
+function restore(){
+ var ds=document.querySelectorAll('#hero .hero-desc');
+ if(ds.length===3){
+  var p=document.createElement('p');
+  p.className='hero-desc';
+  p.style.display='none';
+  p.setAttribute('data-ax118','1');
+  ds[2].parentNode.insertBefore(p,ds[2].nextSibling);
+ }
+}
+restore();
+document.addEventListener('DOMContentLoaded',restore,true);
+setTimeout(restore,0);
+setTimeout(restore,300);
+})();
 /* ===== AXIUM v117: TAP SPY ===== */
 (function(){
 if(window.__ax117)return;window.__ax117=true;
