@@ -1,3 +1,19 @@
+/* ===== AXIUM v117: TAP SPY ===== */
+(function(){
+if(window.__ax117)return;window.__ax117=true;
+function show(msg){
+ var t=document.createElement('div');
+ t.textContent=msg;
+ t.style.cssText='position:fixed;left:8px;right:8px;bottom:140px;z-index:999999;background:#10233a;color:#aef4fb;border:1px solid #00c2d6;border-radius:10px;padding:8px 12px;font-size:11px;font-family:monospace;pointer-events:none';
+ document.body.appendChild(t);
+ setTimeout(function(){t.remove();},2500);
+}
+window.addEventListener('click',function(e){
+ var el=e.target;
+ var name=el.id?('#'+el.id):((typeof el.className==='string'&&el.className)?('.'+el.className.trim().split(/\s+/)[0]):el.tagName);
+ show('TAP → '+name);
+},true);
+})();
 /* ===== AXIUM v116: ERROR SPY (TOP) ===== */
 (function(){
 if(window.__ax116)return;window.__ax116=true;
