@@ -475,3 +475,16 @@ function fix(){
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fix);}else{fix();}
 })();
+/* ===== AXIUM v113: LANDING-ONLY CHROME ===== */
+(function(){
+if(window.__ax113)return;window.__ax113=true;
+function vis(el){return el && (el.offsetParent!==null || el.getClientRects().length>0);}
+function tick(){
+ var land=vis(document.getElementById('enter-dashboard'));
+ var f=document.getElementById('ax110footer');
+ if(f)f.style.display=land?'':'none';
+ var pill=document.getElementById('heroAbout');
+ if(pill)pill.style.display=land?'':'none';
+}
+tick();setInterval(tick,700);
+})();
