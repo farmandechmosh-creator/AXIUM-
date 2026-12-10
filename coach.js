@@ -488,3 +488,21 @@ function tick(){
 }
 tick();setInterval(tick,700);
 })();
+/* ===== AXIUM v115: ERROR SPY ===== */
+(function(){
+if(window.__ax115)return;window.__ax115=true;
+function show(msg){
+ var t=document.createElement('div');
+ t.textContent=msg;
+ t.style.cssText='position:fixed;left:8px;right:8px;bottom:100px;z-index:999999;background:#3a1017;color:#ffb4c0;border:1px solid #ff5d73;border-radius:10px;padding:10px 12px;font-size:11px;font-family:monospace;white-space:pre-wrap;pointer-events:none';
+ document.body.appendChild(t);
+ setTimeout(function(){t.remove();},7000);
+}
+window.addEventListener('error',function(e){
+ show('JS ERROR: '+e.message+'\nfile: '+(e.filename||'').split('/').pop()+' line: '+e.lineno);
+},true);
+window.addEventListener('unhandledrejection',function(e){
+ show('PROMISE ERROR: '+(e.reason&&e.reason.message?e.reason.message:e.reason));
+},true);
+show('ERROR SPY ACTIVE ✅');
+})();
