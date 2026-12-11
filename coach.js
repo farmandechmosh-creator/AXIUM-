@@ -506,3 +506,16 @@ window.addEventListener('unhandledrejection',function(e){
 },true);
 show('ERROR SPY ACTIVE ✅');
 })();
+/* ===== AXIUM v120: COLLAPSE LANDING GAP IN DASHBOARD ===== */
+(function(){
+if(window.__ax120)return;window.__ax120=true;
+function tick(){
+ var d=document.getElementById('dashboard');
+ var hero=document.getElementById('hero');
+ if(!d||!hero)return;
+ var on=d.classList.contains('active');
+ if(on){hero.style.display='none';}
+ else{if(hero.style.display==='none')hero.style.display='';}
+}
+tick();setInterval(tick,700);
+})();
