@@ -1,24 +1,11 @@
-const CACHE='axium-v1';
-const CORE=['./','index.html','style.css','script.js','coach.js','manifest.webmanifest','icon.svg'];
-self.addEventListener('install',e=>{
-  e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).catch(()=>{}));
-  self.skipWaiting();
+/* AXIUM SW v2 — network first, bust old caches */
+var CACHE='axium-v2';
+self.addEventListener('install',function(e){self.skipWaiting();});
+self.addEventListener('activate',function(e){
+ e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));
 });
-self.addEventListener('activate',e=>{
-  e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
-});
-self.addEventListener('fetch',e=>{
-  const url=new URL(e.request.url);
-  if(e.request.method!=='GET'||url.origin!==location.origin)return;
-  e.respondWith(
-    fetch(e.request).then(res=>{
-      const copy=res.clone();
-      caches.open(CACHE).then(c=>c.put(e.request,copy)).catch(()=>{});
-      return res;
-    }).catch(()=>caches.match(e.request).then(m=>m||caches.match('./')))
-  );
-});
-self.addEventListener('notificationclick',e=>{
-  e.notification.close();
-  e.waitUntil(clients.matchAll({type:'window'}).then(cs=>{ if(cs.length)cs[0].focus(); else clients.openWindow('./'); }));
+self.addEventListener('fetch',function(e){
+ e.respondWith(fetch(e.request).then(function(r){
+  var c=r.clone();caches.open(CACHE).then(function(c2){c2.put(e.request,c);});return r;
+ }).catch(function(){return caches.match(e.request);}));
 });
