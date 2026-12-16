@@ -1,3 +1,31 @@
+/* ===== AXIUM v126: SAFE MASTER (no icon swap) ===== */
+(function(){
+if(window.__ax126)return;window.__ax126=true;
+window.__ax115=true;window.__ax116=true;window.__ax117=true;window.__ax125=true;
+var origSI=window.setInterval;
+window.setInterval=function(fn,ms){
+ if(typeof fn==='function'){var s=fn.toString();
+  if(ms===1500&&(s.indexOf('hero-desc')>-1||s.indexOf('eyebrow-badge')>-1))return 0;}
+ return origSI.apply(window,arguments);
+};
+var st=document.createElement('style');
+st.textContent='html,body{overflow-x:hidden!important;max-width:100%!important}';
+document.head.appendChild(st);
+function gap(){var d=document.getElementById('dashboard'),h=document.getElementById('hero');if(!d||!h)return;var on=d.classList.contains('active');if(on){h.style.display='none';}else{if(h.style.display==='none')h.style.display='';}}
+gap();origSI(gap,700);
+function honest(){
+ var t=[];try{t=JSON.parse(localStorage.getItem('axium_tasks')||'[]')}catch(e){}
+ var m=+(localStorage.getItem('axium_minutes')||0);
+ if(t.length||m)return;
+ var els=document.querySelectorAll('#dashboard *');
+ for(var i=0;i<els.length;i++){var el=els[i];if(el.children.length)continue;
+  var tx=(el.textContent||'').trim();
+  if(tx!=='0%'&&/^\d+%$/.test(tx))el.textContent='0%';
+  else if(tx==='streak 1d')el.textContent='streak 0d';
+ }
+}
+honest();origSI(honest,500);
+})();
 /* ===== AXIUM v125: MASTER FIX ===== */
 (function(){
 if(window.__ax125)return;window.__ax125=true;
