@@ -1,3 +1,45 @@
+/* ===== AXIUM v128: TRANSLATION-PROOF (ALL LANGUAGES) ===== */
+(function(){
+if(window.__ax128)return;window.__ax128=true;
+var PAT=[/^[MTWFS]$/,/^[A-Z]$/,/^AXIUM$/,/^Farmande$/,/^\d+m$/,/^\d+:\d+$/,/^UV \d+$/,/^\d+°$/];
+function protect(){
+ var els=document.querySelectorAll('body *');
+ for(var i=0;i<els.length;i++){var el=els[i];
+  if(el.children.length)continue;
+  if(el.getAttribute('translate')==='no')continue;
+  var tx=(el.textContent||'').trim();
+  if(!tx||tx.length>12)continue;
+  for(var p=0;p<PAT.length;p++){if(PAT[p].test(tx)){el.setAttribute('translate','no');break;}}
+ }
+}
+function headline(){
+ var hs=document.querySelectorAll('h1,h2,h3,div,span');
+ for(var i=0;i<hs.length;i++){var el=hs[i];
+  if(el.dataset&&el.dataset.ax128)continue;
+  var tx=(el.textContent||'').trim();
+  if(tx==='Grow with AXIUM'&&el.children.length>0){
+   el.textContent='Grow with AXIUM';
+   el.style.background='linear-gradient(90deg,#7bb5ff,#eaf6ff,#7bb5ff)';
+   el.style.webkitBackgroundClip='text';el.style.backgroundClip='text';
+   el.style.webkitTextFillColor='transparent';
+   if(el.dataset)el.dataset.ax128='1';
+  }
+ }
+}
+function idle(){var t=[];try{t=JSON.parse(localStorage.getItem('axium_tasks')||'[]')}catch(e){}var m=+(localStorage.getItem('axium_minutes')||0);return(!t.length&&!m);}
+function honest(){
+ var marked=document.querySelectorAll('[data-ax127]');
+ if(!idle()){for(var j=0;j<marked.length;j++){marked[j].style.visibility='';marked[j].style.opacity='';delete marked[j].dataset.ax127;}return;}
+ var els=document.querySelectorAll('#dashboard *');
+ for(var i=0;i<els.length;i++){var el=els[i];var tx=(el.textContent||'').trim();if(!tx||tx.length>60)continue;
+  if(/(Avg|میانگین)\s*\d+%/.test(tx)){el.style.visibility='hidden';el.dataset.ax127='1';continue;}
+  if(/streak 1d|1 روز/.test(tx)){el.style.opacity='0';el.dataset.ax127='1';continue;}
+  if(/streak 0d|0 روز/.test(tx)){el.style.opacity='';}
+ }
+}
+protect();headline();honest();
+setInterval(function(){protect();headline();honest();},1200);
+})();
 /* ===== AXIUM v126: SAFE MASTER (no icon swap) ===== */
 (function(){
 if(window.__ax126)return;window.__ax126=true;
