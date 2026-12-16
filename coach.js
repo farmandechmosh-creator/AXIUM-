@@ -1,3 +1,42 @@
+/* ===== AXIUM v125: MASTER FIX ===== */
+(function(){
+if(window.__ax125)return;window.__ax125=true;
+var origSI=window.setInterval;
+window.setInterval=function(fn,ms){
+ if(typeof fn==='function'){var s=fn.toString();
+  if(ms===1500&&(s.indexOf('hero-desc')>-1||s.indexOf('eyebrow-badge')>-1))return 0;}
+ return origSI.apply(window,arguments);
+};
+var st=document.createElement('style');
+st.textContent='html,body{overflow-x:hidden!important;max-width:100%!important}';
+document.head.appendChild(st);
+function gap(){var d=document.getElementById('dashboard'),h=document.getElementById('hero');if(!d||!h)return;var on=d.classList.contains('active');if(on){h.style.display='none';}else{if(h.style.display==='none')h.style.display='';}}
+gap();origSI(gap,700);
+var IC={D:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',T:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 10h8M8 14h5"/><path d="M8.5 17.5l1.5 1.5 3-3.5"/></svg>',C:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',N:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 15.5h4"/></svg>',A:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 10h.01M15 10h.01"/><path d="M9 14.5c.8.8 1.9 1.2 3 1.2s2.2-.4 3-1.2"/></svg>',S:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>'};
+var MAP={'Dashboard':IC.D,'Tasks':IC.T,'Calendar':IC.C,'Notes':IC.N,'AI Assistant':IC.A,'Settings':IC.S,'داشبورد':IC.D,'وظایف':IC.T,'تقویم':IC.C,'یادداشت‌ها':IC.N,'دستیار هوش مصنوعی':IC.A,'تنظیمات':IC.S};
+function swap(){
+ var els=document.querySelectorAll('button,a,li,span,div');
+ for(var i=0;i<els.length;i++){
+  var el=els[i];if(el.dataset&&el.dataset.v125)continue;
+  var ic=MAP[(el.textContent||'').trim()];if(!ic)continue;
+  var row=el.closest?el.closest('button,a,li'):null;if(!row)row=el;
+  if(row.querySelectorAll&&row.querySelectorAll('svg').length===1){row.querySelector('svg').outerHTML=ic;if(row.dataset)row.dataset.v125='1';}
+ }
+}
+swap();origSI(swap,2000);
+function honest(){
+ var t=[];try{t=JSON.parse(localStorage.getItem('axium_tasks')||'[]')}catch(e){}
+ var m=+(localStorage.getItem('axium_minutes')||0);
+ if(t.length||m)return;
+ var els=document.querySelectorAll('#dashboard *');
+ for(var i=0;i<els.length;i++){var el=els[i];if(el.children.length)continue;
+  var tx=(el.textContent||'').trim();
+  if(tx!=='0%'&&/^\d+%$/.test(tx))el.textContent='0%';
+  else if(tx==='streak 1d')el.textContent='streak 0d';
+ }
+}
+honest();origSI(honest,500);
+})();
 /* AXIUM Smart Coach v4 */
 (function(){if(window.__axMini4)return;window.__axMini4=true;function boot(){if(!document.body){setTimeout(boot,200);return;}if(document.getElementById('axFab'))return;var KEY='axNotifyV6',st;try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!st)st={list:[],unread:0,rems:[],coachOn:true,sumOn:true,lastSum:'',lastCoach:0,coachIdx:0};function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}if(!document.querySelector('link[rel="manifest"]')){var ml=document.createElement('link');ml.rel='manifest';ml.href='manifest.webmanifest';document.head.appendChild(ml);}
 var css='#axFab{position:fixed;right:16px;bottom:20px;z-index:99999;display:flex;align-items:center;gap:10px;padding:14px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(135deg,#2b7dff,#00c2d6);color:#fff;font-weight:800;font-size:.82rem;cursor:pointer;box-shadow:0 12px 32px rgba(43,125,255,.45)}#axFab .ic{font-size:1.25rem}#axFab.on{background:rgba(13,20,34,.9)}#axBadge{position:absolute;top:-6px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#ff2e5f;color:#fff;font-size:.68rem;display:none;align-items:center;justify-content:center}#axPanel{position:fixed;right:14px;bottom:84px;z-index:99998;width:min(344px,calc(100vw - 28px));max-height:64vh;overflow-y:auto;background:rgba(13,20,34,.92);border:1px solid rgba(43,125,255,.35);border-radius:22px;padding:16px;display:none}#axPanel.open{display:block}.axn-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.axn-h b{font-size:.9rem;font-weight:900;color:#fff}.axn-x{width:32px;height:32px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#9aa4b2;cursor:pointer}#axnText{width:100%;padding:12px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.3);color:#eef2f7}.axn-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.axn-chip{flex:1;padding:10px;border-radius:999px;border:1px solid rgba(43,125,255,.35);background:rgba(43,125,255,.1);color:#7bb5ff;font-size:.66rem;font-weight:700;cursor:pointer}.axn-chip.coach{border-color:rgba(63,214,122,.5);color:#3fd67a}.axn-tg{margin:12px 0;display:flex;flex-direction:column;gap:9px}.axn-t{display:flex;gap:9px;align-items:center;color:#8a94a3;font-size:.72rem;cursor:pointer}.axn-t input{display:none}.axn-sw{width:38px;height:22px;border-radius:999px;background:rgba(255,255,255,.1);position:relative;flex:none}.axn-t input:checked+.axn-sw{background:#2b7dff}.axn-i{border:1px solid rgba(255,255,255,.08);background:rgba(43,125,255,.1);border-radius:14px;padding:10px;margin-top:9px}.axn-i .t{color:#eef2f7;font-weight:800}.axn-i .b{color:#9aa4b2;font-size:.7rem;margin-top:3px}.axn-i .d{color:#5b6472;font-size:.6rem;margin-top:5px}.axn-empty{color:#5b6472;text-align:center;padding:14px}';
