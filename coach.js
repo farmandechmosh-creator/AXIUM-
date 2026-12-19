@@ -643,3 +643,37 @@ function fix(){
 }
 fix();
 })();
+/* ===== AXIUM v131: STANDARD TOP NAV ===== */
+(function(){
+if(window.__ax131)return;window.__ax131=true;
+var st=document.createElement('style');
+st.textContent='.ax131{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99990;display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(10,14,26,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;animation:ax131in .7s cubic-bezier(.22,1,.36,1) both}.ax131::-webkit-scrollbar{display:none}.ax131 a{flex:none;padding:7px 12px;border-radius:999px;color:#9fb6d4;font-size:.68rem;font-weight:800;letter-spacing:.4px;text-decoration:none;border:1px solid transparent;transition:.2s}.ax131 a:active{color:#eaf6ff;background:rgba(43,125,255,.12);border-color:rgba(43,125,255,.35)}.ax131 .logo{color:#7bb5ff;font-weight:900;letter-spacing:2px;font-size:.72rem;padding:7px 10px}@keyframes ax131in{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}';
+document.head.appendChild(st);
+function build(){
+ if(document.getElementById('ax131nav'))return;
+ var n=document.createElement('nav');
+ n.id='ax131nav';n.className='ax131';
+ n.setAttribute('aria-label','Main');
+ n.innerHTML='<span class="logo">AXIUM</span>'
+  +'<a href="#" id="ax131feat">Features</a>'
+  +'<a href="pricing.html">Pricing</a>'
+  +'<a href="faq.html">FAQ</a>'
+  +'<a href="about.html">About</a>'
+  +'<a href="mailto:farmande.chmosh@gmail.com">Contact</a>';
+ document.body.appendChild(n);
+ n.querySelector('#ax131feat').addEventListener('click',function(e){
+  e.preventDefault();
+  var f=document.querySelector('.feature')||document.getElementById('enter-dashboard');
+  if(f)f.scrollIntoView({behavior:'smooth',block:'center'});
+ });
+}
+function vis(el){return el&&(el.offsetParent!==null||el.getClientRects().length>0);}
+function tick(){
+ var n=document.getElementById('ax131nav');
+ var land=vis(document.getElementById('enter-dashboard'));
+ if(land&&!n)build();
+ if(n)n.style.display=land?'flex':'none';
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',tick);}else{tick();}
+setInterval(tick,700);
+})();
