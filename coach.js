@@ -1,4 +1,37 @@
-https://github.com/farmandechmosh-creator/AXIUM-/edit/main/coach.js
+/* ===== AXIUM v132: INLINE-STYLE TOP NAV (robust) ===== */
+(function(){
+if(window.__ax132)return;window.__ax132=true;
+window.__ax131=true;
+function build(){
+ if(document.getElementById('ax132nav'))return;
+ var old=document.getElementById('ax131nav');if(old)old.remove();
+ var n=document.createElement('nav');
+ n.id='ax132nav';
+ n.setAttribute('aria-label','Main');
+ n.style.cssText='position:fixed;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px 8px;border-radius:999px;background:rgba(10,14,26,.78);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 24px rgba(0,0,0,.45);max-width:calc(100vw - 16px);overflow-x:auto;z-index:99990;scrollbar-width:none';
+ var logo=document.createElement('span');
+ logo.textContent='AXIUM';
+ logo.style.cssText='flex:none;color:#7bb5ff;font-weight:900;letter-spacing:2px;font-size:.7rem;padding:6px 8px';
+ n.appendChild(logo);
+ function link(txt,href,id){var a=document.createElement('a');a.textContent=txt;if(href)a.href=href;if(id)a.id=id;a.style.cssText='flex:none;padding:6px 10px;border-radius:999px;color:#9fb6d4;font-size:.66rem;font-weight:800;text-decoration:none;white-space:nowrap';n.appendChild(a);return a;}
+ var f=link('Features',null,'ax132feat');
+ link('Pricing','pricing.html');
+ link('FAQ','faq.html');
+ link('About','about.html');
+ link('Contact','mailto:farmande.chmosh@gmail.com');
+ document.body.appendChild(n);
+ f.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector('.feature')||document.getElementById('enter-dashboard');if(t)t.scrollIntoView({behavior:'smooth',block:'center'});});
+}
+function vis(el){return el&&(el.offsetParent!==null||el.getClientRects().length>0);}
+function tick(){
+ var n=document.getElementById('ax132nav');
+ var land=vis(document.getElementById('enter-dashboard'));
+ if(land&&!n)build();
+ if(n)n.style.display=land?'flex':'none';
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',tick);}else{tick();}
+setInterval(tick,700);
+})();
 /* ===== AXIUM v129: DISABLE TRANSLATION-PROOF ===== */
 window.__ax128=true;
 /* ===== AXIUM v128: TRANSLATION-PROOF (ALL LANGUAGES) ===== */
