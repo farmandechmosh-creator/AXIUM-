@@ -1,3 +1,5 @@
+/* ===== AXIUM v129: DISABLE TRANSLATION-PROOF ===== */
+window.__ax128=true;
 /* ===== AXIUM v128: TRANSLATION-PROOF (ALL LANGUAGES) ===== */
 (function(){
 if(window.__ax128)return;window.__ax128=true;
