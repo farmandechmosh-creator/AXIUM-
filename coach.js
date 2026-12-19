@@ -1,3 +1,99 @@
+/* ===== AXIUM v135: SINGLE NAV AUTHORITY ===== */
+(function(){
+if(window.__ax135)return;window.__ax135=true;
+window.__ax131=true;
+window.__ax133=true;
+window.__ax134=true;
+function mk(n,txt,href,id){
+var a=document.createElement('a');
+a.textContent=txt;
+if(href)a.href=href;
+if(id)a.id=id;
+a.style.cssText='flex:none;padding:6px 10px;border-radius:999px;color:#9fb6d4;font-size:.66rem;font-weight:800;text-decoration:none;white-space:nowrap';
+n.appendChild(a);
+}
+function build(){
+if(document.getElementById('ax135nav'))return;
+var o1=document.getElementById('ax131nav');
+var o2=document.getElementById('ax132nav');
+var o3=document.getElementById('ax134nav');
+if(o1)o1.remove();
+if(o2)o2.remove();
+if(o3)o3.remove();
+var n=document.createElement('nav');
+n.id='ax135nav';
+n.setAttribute('aria-label','Main');
+var s=n.style;
+s.position='fixed';
+s.top='10px';
+s.left='50%';
+s.display='flex';
+s.alignItems='center';
+s.flexWrap='nowrap';
+s.gap='4px';
+s.height='46px';
+s.padding='6px 10px';
+s.borderRadius='999px';
+s.background='rgba(10,14,26,.82)';
+s.border='1px solid rgba(255,255,255,.14)';
+s.backdropFilter='blur(12px)';
+s.webkitBackdropFilter='blur(12px)';
+s.boxShadow='0 8px 24px rgba(0,0,0,.45)';
+s.maxWidth='calc(100vw - 16px)';
+s.overflowX='auto';
+s.zIndex='99995';
+s.opacity='0';
+s.pointerEvents='none';
+s.transform='translate(-50%,-80px)';
+s.transition='transform .45s cubic-bezier(.22,1,.36,1), opacity .3s';
+var logo=document.createElement('span');
+logo.textContent='AXIUM';
+logo.style.cssText='flex:none;color:#7bb5ff;font-weight:900;letter-spacing:2px;font-size:.7rem;padding:6px 8px;white-space:nowrap';
+n.appendChild(logo);
+mk(n,'Features',null,'ax135feat');
+mk(n,'Pricing','pricing.html');
+mk(n,'FAQ','faq.html');
+mk(n,'About','about.html');
+mk(n,'Contact','mailto:farmande.chmosh@gmail.com');
+document.body.appendChild(n);
+var f=document.getElementById('ax135feat');
+if(f)f.addEventListener('click',function(e){
+e.preventDefault();
+var t=document.querySelector('.feature');
+if(t)t.scrollIntoView({behavior:'smooth',block:'center'});
+});
+}
+function vis(el){
+return el&&(el.offsetParent!==null||el.getClientRects().length>0);
+}
+function tick(){
+var land=vis(document.getElementById('enter-dashboard'));
+var n=document.getElementById('ax135nav');
+var pill=document.getElementById('heroAbout');
+if(!land){
+if(n){n.style.opacity='0';n.style.pointerEvents='none';}
+return;
+}
+build();
+n=document.getElementById('ax135nav');
+if(!n)return;
+var y=window.scrollY||0;
+if(y>260){
+n.style.opacity='1';
+n.style.pointerEvents='auto';
+n.style.transform='translate(-50%,0)';
+if(pill)pill.style.top='66px';
+}else{
+n.style.opacity='0';
+n.style.pointerEvents='none';
+n.style.transform='translate(-50%,-80px)';
+if(pill)pill.style.top='';
+}
+}
+tick();
+setInterval(tick,500);
+window.addEventListener('scroll',function(){tick();},{passive:true});
+})();
 /* ===== AXIUM v132: INLINE-STYLE TOP NAV (robust) ===== */
 (function(){
 if(window.__ax132)return;window.__ax132=true;
