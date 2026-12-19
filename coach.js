@@ -630,3 +630,16 @@ function tick(){
 }
 tick();setInterval(tick,700);
 })();
+/* ===== AXIUM v130: PRICING LINK IN FOOTER ===== */
+(function(){
+if(window.__ax130)return;window.__ax130=true;
+function fix(){
+ var l=document.querySelector('.ax110-footer .links');
+ if(!l){setTimeout(fix,800);return;}
+ if(l.querySelector('a[href="pricing.html"]'))return;
+ var a=document.createElement('a');
+ a.href='pricing.html';a.textContent='Pricing';
+ l.insertBefore(a,l.firstChild);
+}
+fix();
+})();
