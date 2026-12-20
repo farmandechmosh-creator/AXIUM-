@@ -1,3 +1,27 @@
+/* ===== AXIUM v138: FAST INTRO (speed index fix) ===== */
+(function(){
+if(window.__ax138)return;window.__ax138=true;
+function cap(){
+var els=document.querySelectorAll('body *');
+for(var i=0;i<els.length;i++){
+var el=els[i];
+if(el.dataset.ax138)continue;
+var cn=(typeof el.className==='string')?el.className:'';
+var idc=(el.id||'')+' '+cn;
+if(!/welcom|splash|preload|intro|loader/i.test(idc))continue;
+var cs=getComputedStyle(el);
+if(cs.position!=='fixed'&&cs.position!=='absolute')continue;
+if(el.offsetWidth<window.innerWidth*0.7)continue;
+if(el.offsetHeight<window.innerHeight*0.7)continue;
+el.dataset.ax138='1';
+el.style.transition='opacity .4s';
+el.style.opacity='0';
+setTimeout(function(x){return function(){x.style.display='none';};}(el),450);
+}
+}
+setTimeout(cap,1400);
+setTimeout(cap,2200);
+})();
 /* ===== AXIUM v137: NAV v3 (any scroll container) ===== */
 (function(){
 if(window.__ax137)return;window.__ax137=true;
