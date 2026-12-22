@@ -32,8 +32,8 @@ for(var i=0;i<document.body.children.length;i++){
 scan(document.body.children[i].children);
 }
 }
-setTimeout(cap,2800);
-setTimeout(cap,3600);
+setTimeout(cap,3800);
+setTimeout(cap,4400);
 })();
 /* ===== AXIUM v137: NAV v3 (any scroll container) ===== */
 (function(){
