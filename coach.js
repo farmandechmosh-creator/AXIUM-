@@ -1,3 +1,38 @@
+/* ===== AXIUM v139: SPEED PASS 2 ===== */
+(function(){
+if(window.__ax139)return;window.__ax139=true;
+try{localStorage.setItem('ax57seen','1');}catch(e){}
+var WL={ax57auth:1,ax60inst:1,axSheet65:1,axPanel:1};
+WL.axAcctSheet26=1;WL.axFab=1;WL.axInstall=1;WL.ax137nav=1;
+function hideEl(el){
+el.dataset.ax139='1';
+el.style.transition='opacity .35s';
+el.style.opacity='0';
+setTimeout(function(){el.style.display='none';},400);
+}
+function scan(list){
+for(var i=0;i<list.length;i++){
+var el=list[i];
+if(!el||el.dataset.ax139||WL[el.id])continue;
+var cn=(typeof el.className==='string')?el.className:'';
+var idc=el.id+' '+cn;
+var named=/welcom|splash|preload|intro|loader|flash|boot/i.test(idc);
+var cs=getComputedStyle(el);
+var pos=(cs.position==='fixed'||cs.position==='absolute');
+var big=el.offsetWidth>window.innerWidth*0.7;
+big=big&&el.offsetHeight>window.innerHeight*0.7;
+if(pos&&big&&(named||+cs.zIndex>=10000))hideEl(el);
+}
+}
+function cap(){
+scan(document.body.children);
+for(var i=0;i<document.body.children.length;i++){
+scan(document.body.children[i].children);
+}
+}
+setTimeout(cap,1300);
+setTimeout(cap,2100);
+})();
 /* ===== AXIUM v138: FAST INTRO (speed index fix) ===== */
 (function(){
 if(window.__ax138)return;window.__ax138=true;
@@ -135,7 +170,6 @@ if(pill)pill.style.top='';
 }
 }
 setTimeout(findScrollers,1500);
-setInterval(findScrollers,5000);
 tick();
 setInterval(tick,400);
 window.addEventListener('scroll',tick,{passive:true});
