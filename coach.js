@@ -733,3 +733,21 @@ d.querySelector('#ax141no').onclick=function(){d.remove();};
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',section);}else{section();}
 setInterval(ask,3000);
 })();
+/* ===== AXIUM v142: MAKER'S LETTER IN FIRST VOICES ===== */
+(function(){
+if(window.__ax142)return;window.__ax142=true;
+function fix(){
+var s=document.getElementById('ax141sec');
+if(!s){setTimeout(fix,800);return;}
+if(document.getElementById('ax142letter'))return;
+var l=document.createElement('div');
+l.id='ax142letter';
+l.style.cssText='margin:0 0 14px;padding:14px;border-radius:16px;border:1px dashed rgba(63,214,122,.35);background:rgba(63,214,122,.05);color:#c5cfdb;font-size:.78rem;line-height:1.8;text-align:left';
+l.innerHTML='Hey! 🌱 I built AXIUM — a private productivity app that runs 100% on your device. No account, no cloud, no trackers.<br><br>If you have 5 minutes, I\'d love for you to try it — and if you like it, one sentence about your experience (name or initials is enough). Real words only, published unedited.'
++'<div style="color:#3fd67a;font-weight:800;margin-top:8px;text-align:right">— Farmande 💙</div>';
+var cta=s.querySelector('a');
+if(cta)s.insertBefore(l,cta);
+else s.appendChild(l);
+}
+fix();
+})();
