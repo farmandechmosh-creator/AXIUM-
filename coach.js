@@ -1,19 +1,21 @@
-/* ===== AXIUM v139: SPEED PASS 2 ===== */
+/* ===== AXIUM v140: BALANCED INTRO ===== */
 (function(){
-if(window.__ax139)return;window.__ax139=true;
+if(window.__ax140)return;window.__ax140=true;
+window.__ax138=true;
+window.__ax139=true;
 try{localStorage.setItem('ax57seen','1');}catch(e){}
 var WL={ax57auth:1,ax60inst:1,axSheet65:1,axPanel:1};
 WL.axAcctSheet26=1;WL.axFab=1;WL.axInstall=1;WL.ax137nav=1;
 function hideEl(el){
-el.dataset.ax139='1';
-el.style.transition='opacity .35s';
+el.dataset.ax140='1';
+el.style.transition='opacity .45s';
 el.style.opacity='0';
-setTimeout(function(){el.style.display='none';},400);
+setTimeout(function(){el.style.display='none';},500);
 }
 function scan(list){
 for(var i=0;i<list.length;i++){
 var el=list[i];
-if(!el||el.dataset.ax139||WL[el.id])continue;
+if(!el||el.dataset.ax140||el.dataset.ax139||WL[el.id])continue;
 var cn=(typeof el.className==='string')?el.className:'';
 var idc=el.id+' '+cn;
 var named=/welcom|splash|preload|intro|loader|flash|boot/i.test(idc);
@@ -30,32 +32,8 @@ for(var i=0;i<document.body.children.length;i++){
 scan(document.body.children[i].children);
 }
 }
-setTimeout(cap,1300);
-setTimeout(cap,2100);
-})();
-/* ===== AXIUM v138: FAST INTRO (speed index fix) ===== */
-(function(){
-if(window.__ax138)return;window.__ax138=true;
-function cap(){
-var els=document.querySelectorAll('body *');
-for(var i=0;i<els.length;i++){
-var el=els[i];
-if(el.dataset.ax138)continue;
-var cn=(typeof el.className==='string')?el.className:'';
-var idc=(el.id||'')+' '+cn;
-if(!/welcom|splash|preload|intro|loader/i.test(idc))continue;
-var cs=getComputedStyle(el);
-if(cs.position!=='fixed'&&cs.position!=='absolute')continue;
-if(el.offsetWidth<window.innerWidth*0.7)continue;
-if(el.offsetHeight<window.innerHeight*0.7)continue;
-el.dataset.ax138='1';
-el.style.transition='opacity .4s';
-el.style.opacity='0';
-setTimeout(function(x){return function(){x.style.display='none';};}(el),450);
-}
-}
-setTimeout(cap,1400);
-setTimeout(cap,2200);
+setTimeout(cap,2800);
+setTimeout(cap,3600);
 })();
 /* ===== AXIUM v137: NAV v3 (any scroll container) ===== */
 (function(){
