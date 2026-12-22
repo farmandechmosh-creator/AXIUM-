@@ -1,3 +1,87 @@
+/* ===== AXIUM v144: FIRST VOICES COMPLETE ===== */
+(function(){
+if(window.__ax144)return;window.__ax144=true;
+var MAIL='farmande.chmosh@gmail.com';
+var st=document.createElement('style');
+st.textContent='.ax143{position:relative;overflow:hidden}'
++'.ax143-in{opacity:0}'
++'.ax143.on .ax143-in{animation:ax143in .7s cubic-bezier(.22,1,.36,1) both}'
++'.ax143.on .d1{animation-delay:.05s}.ax143.on .d2{animation-delay:.15s}.ax143.on .d3{animation-delay:.25s}.ax143.on .d4{animation-delay:.4s}.ax143.on .d5{animation-delay:.55s}.ax143.on .d6{animation-delay:.7s}'
++'@keyframes ax143in{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}'
++'.ax143-pill{display:inline-flex;padding:7px 14px;border-radius:999px;border:1px solid rgba(63,214,122,.4);background:rgba(63,214,122,.08);color:#7ae8b0;font-size:.62rem;font-weight:900;letter-spacing:2px}'
++'.ax143-h{color:#eaf6ff;font-size:1.5rem;font-weight:900;letter-spacing:1px;margin:12px 0 6px;background:linear-gradient(90deg,#fff,#7bb5ff,#3fd67a,#fff);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ax143shine 5s linear infinite}'
++'@keyframes ax143shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}'
++'.ax143-sub{color:#8a94a3;font-size:.78rem;line-height:1.7}'
++'.ax143-flare{position:relative;height:2px;margin:18px auto;width:70%;background:linear-gradient(90deg,transparent,rgba(123,181,255,.7),rgba(234,246,255,.95),rgba(123,181,255,.7),transparent);box-shadow:0 0 14px rgba(123,181,255,.6)}'
++'.ax143-flare::after{content:"";position:absolute;left:50%;top:50%;width:80px;height:12px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(255,255,255,.95),rgba(123,181,255,.5) 45%,transparent 75%);filter:blur(1px)}'
++'.ax143-letter{position:relative;margin:0 0 14px;padding:16px;border-radius:18px;border:1px dashed rgba(63,214,122,.4);background:rgba(63,214,122,.05);color:#c5cfdb;font-size:.8rem;line-height:1.8;text-align:left;animation:ax143glow 3.4s 1s ease-out infinite}'
++'@keyframes ax143glow{0%,100%{box-shadow:0 0 0 0 rgba(63,214,122,0)}50%{box-shadow:0 0 26px 2px rgba(63,214,122,.14)}}'
++'.ax143-q{position:absolute;top:6px;left:10px;color:rgba(63,214,122,.5);font-size:1.6rem;font-weight:900}'
++'.ax143-letter p{margin:0 0 10px}'
++'.ax143-sign{display:flex;align-items:center;gap:8px;justify-content:flex-end;color:#3fd67a;font-weight:800;font-size:.74rem}'
++'.ax143-av{width:26px;height:26px;border-radius:9px;background:linear-gradient(135deg,#2b7dff,#00c2d6);color:#fff;font-weight:900;font-size:.7rem;display:flex;align-items:center;justify-content:center}'
++'.ax143-slot{position:relative;margin:0 0 16px;padding:18px;border-radius:16px;border:1px dashed rgba(255,255,255,.14);color:#5b6472;font-size:.72rem;font-style:italic}'
++'.ax143-slot i{position:absolute;width:5px;height:5px;border-radius:50%;background:#7bb5ff;opacity:.5;animation:ax143float 3s ease-in-out infinite}'
++'.ax143-slot i.s2{background:#3fd67a;animation-delay:1s}.ax143-slot i.s3{background:#00c2d6;animation-delay:2s}'
++'@keyframes ax143float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}'
++'.ax143-cta{position:relative;display:inline-block;padding:13px 26px;border-radius:14px;border:1px solid rgba(63,214,122,.5);background:linear-gradient(135deg,rgba(63,214,122,.16),rgba(0,194,214,.12));color:#3fd67a;font-size:.8rem;font-weight:900;text-decoration:none;overflow:hidden;box-shadow:0 8px 22px rgba(63,214,122,.18)}'
++'.ax143-cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:ax143sweep 3s ease-in-out infinite}'
++'@keyframes ax143sweep{0%{left:-60%}55%,100%{left:130%}}'
++'.ax143-o{position:absolute;border-radius:50%;filter:blur(2px);opacity:.35;pointer-events:none;animation:ax143float 7s ease-in-out infinite}'
++'.ax143-o.o1{width:90px;height:90px;left:-30px;top:40px;background:radial-gradient(circle,#2b7dff,transparent 70%)}'
++'.ax143-o.o2{width:70px;height:70px;right:-20px;bottom:60px;background:radial-gradient(circle,#3fd67a,transparent 70%);animation-delay:1.5s}';
+document.head.appendChild(st);
+function ensure(){
+var s=document.getElementById('ax141sec');
+if(!s){
+var f=document.getElementById('ax110footer');
+if(!f){setTimeout(ensure,800);return;}
+s=document.createElement('section');
+s.id='ax141sec';
+s.style.cssText='max-width:520px;margin:26px auto 8px;padding:20px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);text-align:center';
+f.parentNode.insertBefore(s,f);
+}
+if(s.dataset.v144)return;
+s.dataset.v144='1';
+s.className='ax143';
+s.innerHTML='<i class="ax143-o o1"></i><i class="ax143-o o2"></i>'
++'<div class="ax143-pill ax143-in d1">💌 A LETTER FROM THE MAKER</div>'
++'<div class="ax143-h ax143-in d2">First Voices</div>'
++'<div class="ax143-sub ax143-in d3">Real words from real users — unedited, unpaid, true.</div>'
++'<div class="ax143-flare ax143-in d3"></div>'
++'<div class="ax143-letter ax143-in d4"><span class="ax143-q">❝</span>'
++'<p>Hey! 🌱 I built AXIUM — a private productivity app that runs 100% on your device. No account, no cloud, no trackers.</p>'
++'<p>If you have 5 minutes, I\'d love for you to try it — and if you like it, one sentence about your experience (name or initials is enough). Real words only, published unedited.</p>'
++'<div class="ax143-sign"><span class="ax143-av">F</span><span>— Farmande · creator of AXIUM 💙</span></div></div>'
++'<div class="ax143-slot ax143-in d5"><i style="left:18%;top:30%"></i><i class="s2" style="left:55%;top:60%"></i><i class="s3" style="left:80%;top:25%"></i>Your words could be the first here…</div>'
++'<a class="ax143-cta ax143-in d6" href="mailto:'+MAIL+'?subject=My%20AXIUM%20experience">Be the first voice 💙</a>';
+if('IntersectionObserver' in window){
+var io=new IntersectionObserver(function(es){
+es.forEach(function(e){
+if(e.isIntersecting){s.classList.add('on');io.disconnect();}
+});
+},{threshold:0.25});
+io.observe(s);
+}else{s.classList.add('on');}
+}
+function ask(){
+if(localStorage.getItem('ax141asked')==='1')return;
+var t=[];try{t=JSON.parse(localStorage.getItem('axium_tasks')||'[]')}catch(e){}
+var done=t.filter(function(x){return x.done;}).length;
+if(done<3)return;
+localStorage.setItem('ax141asked','1');
+var d=document.createElement('div');
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:90px;z-index:99996;padding:14px;border-radius:16px;border:1px solid rgba(63,214,122,.4);background:rgba(13,20,34,.95);backdrop-filter:blur(10px);color:#eaf6ff;font-size:.8rem;line-height:1.6;box-shadow:0 12px 30px rgba(0,0,0,.5)';
+d.innerHTML='Glad AXIUM helped today 💙<br>Would you share one sentence about your experience?'
++'<div style="display:flex;gap:8px;margin-top:10px">'
++'<a href="mailto:'+MAIL+'?subject=My%20AXIUM%20experience" style="flex:1;text-align:center;padding:9px;border-radius:10px;background:rgba(63,214,122,.15);border:1px solid rgba(63,214,122,.4);color:#3fd67a;font-weight:800;font-size:.72rem;text-decoration:none">Share 💌</a>'
++'<button id="ax144no" style="flex:1;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#8a94a3;font-weight:700;font-size:.72rem">Later</button></div>';
+document.body.appendChild(d);
+d.querySelector('#ax144no').onclick=function(){d.remove();};
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',ensure);}else{ensure();}
+setInterval(ask,3000);
+})();
 /* ===== AXIUM v140: BALANCED INTRO ===== */
 (function(){
 if(window.__ax140)return;window.__ax140=true;
