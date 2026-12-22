@@ -697,3 +697,39 @@ function fix(){
 }
 fix();
 })();
+/* ===== AXIUM v141: FIRST VOICES + SMART ASK ===== */
+(function(){
+if(window.__ax141)return;window.__ax141=true;
+var MAIL='farmande.chmosh@gmail.com';
+function section(){
+if(document.getElementById('ax141sec'))return;
+var f=document.getElementById('ax110footer');
+if(!f){setTimeout(section,800);return;}
+var s=document.createElement('section');
+s.id='ax141sec';
+s.style.cssText='max-width:520px;margin:26px auto 8px;padding:20px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);text-align:center';
+s.innerHTML='<div style="color:#7bb5ff;font-size:.68rem;font-weight:900;letter-spacing:2px;margin-bottom:8px">FIRST VOICES</div>'
++'<div style="color:#eaf6ff;font-size:1rem;font-weight:800;margin-bottom:6px">Real words from real users</div>'
++'<div style="color:#8a94a3;font-size:.78rem;line-height:1.7;margin-bottom:14px">AXIUM just launched. As first users share their experience, their words appear here — unedited, unpaid, real.</div>'
++'<div id="ax141wall" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px"></div>'
++'<a href="mailto:'+MAIL+'?subject=My%20AXIUM%20experience" style="display:inline-block;padding:11px 20px;border-radius:12px;border:1px solid rgba(63,214,122,.4);background:rgba(63,214,122,.08);color:#3fd67a;font-size:.75rem;font-weight:800;text-decoration:none">Be the first voice 💙</a>';
+f.parentNode.insertBefore(s,f);
+}
+function ask(){
+if(localStorage.getItem('ax141asked')==='1')return;
+var t=[];try{t=JSON.parse(localStorage.getItem('axium_tasks')||'[]')}catch(e){}
+var done=t.filter(function(x){return x.done;}).length;
+if(done<3)return;
+localStorage.setItem('ax141asked','1');
+var d=document.createElement('div');
+d.style.cssText='position:fixed;left:12px;right:12px;bottom:90px;z-index:99996;padding:14px;border-radius:16px;border:1px solid rgba(63,214,122,.4);background:rgba(13,20,34,.95);backdrop-filter:blur(10px);color:#eaf6ff;font-size:.8rem;line-height:1.6;box-shadow:0 12px 30px rgba(0,0,0,.5)';
+d.innerHTML='Glad AXIUM helped today 💙<br>Would you share one sentence about your experience?'
++'<div style="display:flex;gap:8px;margin-top:10px">'
++'<a href="mailto:'+MAIL+'?subject=My%20AXIUM%20experience" style="flex:1;text-align:center;padding:9px;border-radius:10px;background:rgba(63,214,122,.15);border:1px solid rgba(63,214,122,.4);color:#3fd67a;font-weight:800;font-size:.72rem;text-decoration:none">Share 💌</a>'
++'<button id="ax141no" style="flex:1;padding:9px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#8a94a3;font-weight:700;font-size:.72rem">Later</button></div>';
+document.body.appendChild(d);
+d.querySelector('#ax141no').onclick=function(){d.remove();};
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',section);}else{section();}
+setInterval(ask,3000);
+})();
