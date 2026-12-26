@@ -926,3 +926,75 @@ break;
 sweep();
 setInterval(sweep,2000);
 })();
+/* ===== AXIUM v148: REAL PRODUCT CLARITY ===== */
+(function(){
+if(window.__ax148)return;window.__ax148=true;
+var st=document.createElement('style');
+st.textContent='.ax148-banner{max-width:600px;margin:0 auto 18px;padding:14px 18px;border-radius:14px;border:1px solid rgba(63,214,122,.4);background:rgba(63,214,122,.08);color:#c5cfdb;font-size:.78rem;line-height:1.7;text-align:center;animation:ax102in .7s cubic-bezier(.22,1,.36,1) both}'
++'.ax148-banner b{color:#3fd67a;font-weight:900}'
++'.ax148-section{max-width:640px;margin:24px auto;padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}'
++'.ax148-section h3{color:#eaf6ff;font-size:1.1rem;font-weight:900;margin:0 0 14px}'
++'.ax148-list{display:flex;flex-direction:column;gap:10px}'
++'.ax148-item{display:flex;gap:10px;align-items:flex-start}'
++'.ax148-item .ic{flex:none;width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900}'
++'.ax148-item.yes .ic{background:rgba(63,214,122,.15);color:#3fd67a}'
++'.ax148-item.no .ic{background:rgba(255,107,107,.1);color:#ff6b6b}'
++'.ax148-item .tx{flex:1;color:#c5cfdb;font-size:.82rem;line-height:1.6}'
++'.ax148-item .tx b{color:#eaf6ff;font-weight:800}';
+document.head.appendChild(st);
+function banner(){
+var btn=document.getElementById('enter-dashboard');
+if(!btn)return;
+if(document.getElementById('ax148banner'))return;
+var b=document.createElement('div');
+b.id='ax148banner';
+b.className='ax148-banner';
+b.innerHTML='<b>AXIUM is a real product — not a demo.</b><br>Your data is stored locally and grows only from YOUR real work. No fake numbers, no sample data.';
+btn.parentNode.insertBefore(b,btn);
+}
+function section(){
+var f=document.getElementById('ax110footer');
+if(!f){setTimeout(section,800);return;}
+if(document.getElementById('ax148section'))return;
+var s=document.createElement('section');
+s.id='ax148section';
+s.className='ax148-section';
+s.innerHTML='<h3>What AXIUM Does (and Doesn\'t Do)</h3>'
++'<div class="ax148-list">'
++'<div class="ax148-item yes"><span class="ic">✓</span><div class="tx"><b>Tasks, focus timer, notes, calendar</b> — all work on your device, stored in your browser\'s local storage.</div></div>'
++'<div class="ax148-item yes"><span class="ic">✓</span><div class="tx"><b>Smart Coach</b> — rule-based check-ins (every 20 min) that respect your focus. No AI, no cloud calls.</div></div>'
++'<div class="ax148-item yes"><span class="ic">✓</span><div class="tx"><b>Energy tracking</b> — computed from YOUR completed tasks and focus sessions. Grows only from real work.</div></div>'
++'<div class="ax148-item no"><span class="ic">✗</span><div class="tx"><b>No AI prediction</b> — AXIUM doesn\'t "learn your patterns" or predict behavior. It\'s honest, rule-based coaching.</div></div>'
++'<div class="ax148-item no"><span class="ic">✗</span><div class="tx"><b>No cloud sync</b> — your data stays on this device. If you clear browser storage, data is lost (export regularly).</div></div>'
++'<div class="ax148-item no"><span class="ic">✗</span><div class="tx"><b>No account required</b> — everything runs locally. Optional email welcome only if you choose.</div></div>'
++'</div>';
+f.parentNode.insertBefore(s,f);
+}
+function sweep(){
+var MAP=[
+['AXIUM adapts to your natural rhythm','AXIUM helps you build better habits with honest tracking'],
+['learns your patterns','tracks YOUR real work'],
+['achieve more with less stress','build momentum through consistency'],
+['AI rescheduled tasks','You\'re in control — reschedule anytime'],
+['AI Insights','Coach Insights'],
+['Smart AI Assistant','On-device Smart Coach']
+];
+var els=document.querySelectorAll('body *');
+for(var i=0;i<els.length;i++){
+var el=els[i];
+if(el.children.length)continue;
+var tx=(el.textContent||'').trim();
+if(!tx||tx.length>100)continue;
+for(var m=0;m<MAP.length;m++){
+if(tx.indexOf(MAP[m][0])>-1){
+el.textContent=tx.split(MAP[m][0]).join(MAP[m][1]);
+break;
+}
+}
+}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',banner);}else{banner();}
+setTimeout(section,1000);
+sweep();
+setInterval(sweep,3000);
+})();
