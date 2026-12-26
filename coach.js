@@ -998,3 +998,24 @@ setTimeout(section,1000);
 sweep();
 setInterval(sweep,3000);
 })();
+/* ===== AXIUM v149: MERGE TRUST BLOCKS ===== */
+(function(){
+if(window.__ax149)return;window.__ax149=true;
+function fix(){
+var b=document.getElementById('ax148banner');
+if(b)b.remove();
+var card=document.getElementById('ax145card');
+if(card&&!card.dataset.v149){
+card.dataset.v149='1';
+var tx=card.querySelector('.tx');
+if(tx){
+var s=document.createElement('span');
+s.style.cssText='color:#7ae8b0;font-size:.78rem;font-weight:700;line-height:1.6';
+s.textContent='AXIUM is a real product — your numbers grow only from YOUR real work. No fake stats, ever.';
+tx.appendChild(s);
+}
+}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fix);}else{fix();}
+setTimeout(fix,1200);
+})();
