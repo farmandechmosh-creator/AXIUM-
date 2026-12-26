@@ -893,3 +893,36 @@ setTimeout(fixFooter,1000);
 setTimeout(fixLanding,500);
 setInterval(fixLanding,3000);
 })();
+/* ===== AXIUM v146: TRUST LINE + AI SWEEP ===== */
+(function(){
+if(window.__ax146)return;window.__ax146=true;
+var MAP=[
+['No servers, no tracking, no accounts','No accounts · No cloud sync · Your data stays local'],
+['AI-Powered Productivity Platform','On-device Smart Productivity'],
+['AI-POWERED PRODUCTIVITY PLATFORM','ON-DEVICE SMART PRODUCTIVITY'],
+['AI Chat','Smart Coach'],
+['AI Insights','Coach Insights'],
+['Smart AI Assistant','On-device Smart Coach']
+];
+function sweep(){
+var els=document.querySelectorAll('body *');
+for(var i=0;i<els.length;i++){
+var el=els[i];
+if(el.children.length)continue;
+var tx=(el.textContent||'').trim();
+if(!tx||tx.length>90)continue;
+for(var m=0;m<MAP.length;m++){
+if(tx===MAP[m][0]){
+el.textContent=MAP[m][1];
+break;
+}
+if(tx.indexOf(MAP[m][0])>-1){
+el.textContent=tx.split(MAP[m][0]).join(MAP[m][1]);
+break;
+}
+}
+}
+}
+sweep();
+setInterval(sweep,2000);
+})();
