@@ -835,3 +835,61 @@ else s.appendChild(l);
 }
 fix();
 })();
+/* ===== AXIUM v145: CRITICAL HONESTY FIXES ===== */
+(function(){
+if(window.__ax145)return;window.__ax145=true;
+window.__ax102=true;
+var st=document.createElement('style');
+st.textContent='.ax145card{display:flex;gap:14px;align-items:flex-start;max-width:540px;margin:18px auto 6px;padding:16px 18px;border-radius:18px;border:1px solid rgba(0,194,214,.35);background:rgba(13,20,34,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);animation:ax102in .7s cubic-bezier(.22,1,.36,1) both}'
++'.ax145card .sh{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}'
++'.ax145card .sh svg{width:34px;height:34px;filter:drop-shadow(0 0 10px rgba(0,194,214,.55))}'
++'.ax145card .tx{display:flex;flex-direction:column;gap:4px}'
++'.ax145card .tx b{color:#eaf6ff;font-size:.92rem;font-weight:800;line-height:1.5}'
++'.ax145card .tx span{color:#9fb6d4;font-size:.8rem;font-weight:600;line-height:1.5}'
++'.ax145card .tx a{color:#7ee6f2;text-decoration:underline}';
+document.head.appendChild(st);
+var SHIELD='<svg viewBox="0 0 24 24" fill="none" stroke="#7ee6f2" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 L19.5 6 V12 C19.5 16.8 16.3 20.2 12 21.8 C7.7 20.2 4.5 16.8 4.5 12 V6 Z"/><rect x="9.4" y="11.6" width="5.2" height="4.4" rx="1.2"/><path d="M10.6 11.6v-1.2a1.4 1.4 0 0 1 2.8 0v1.2"/></svg>';
+function fix(){
+var btn=document.getElementById('enter-dashboard');
+if(!btn){setTimeout(fix,800);return;}
+if(document.getElementById('ax145card'))return;
+var old=document.getElementById('ax102card');
+if(old)old.remove();
+var card=document.createElement('div');
+card.id='ax145card';
+card.className='ax145card';
+card.innerHTML='<span class="sh">'+SHIELD+'</span><div class="tx">'
++'<b>Your tasks, notes and focus data stay on your device.</b>'
++'<span>No cloud account. No tracking. Your app data never leaves your browser.</span>'
++'<span>The website itself loads from GitHub Pages (so your IP reaches our hosting provider). Optional features like weather and email are <b>opt-in only</b> — see our <a href="privacy.html">Privacy Policy</a>.</span>'
++'</div>';
+btn.parentNode.insertBefore(card,btn);
+}
+function fixFooter(){
+var f=document.getElementById('ax110footer');
+if(!f)return;
+var links=f.querySelector('.ax110-footer .links, .links');
+if(!links)return;
+if(links.querySelector('a[href="privacy.html"]'))return;
+var a=document.createElement('a');
+a.href='privacy.html';
+a.textContent='Privacy';
+links.insertBefore(a,links.firstChild);
+}
+function fixLanding(){
+var ds=document.querySelectorAll('#hero .hero-desc');
+if(ds.length<3)return;
+var t1=(ds[0].textContent||'');
+var t2=(ds[1].textContent||'');
+if(t1.indexOf('100% on your device')>-1||t1.indexOf('never leaves')>-1){
+ds[0].textContent='Grow with AXIUM — the private productivity platform that helps you build your future, one focused day at a time.';
+}
+if(t2.indexOf('No account, no cloud, no trackers')>-1){
+ds[1].textContent='Tasks, focus timer, smart coach and real energy analytics — all computed on your device. No account required. Optional local profile stays on your device.';
+}
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fix);}else{fix();}
+setTimeout(fixFooter,1000);
+setTimeout(fixLanding,500);
+setInterval(fixLanding,3000);
+})();
