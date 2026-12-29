@@ -1019,3 +1019,72 @@ tx.appendChild(s);
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fix);}else{fix();}
 setTimeout(fix,1200);
 })();
+/* ===== AXIUM v150: WEATHER OPT-IN ===== */
+(function(){
+if(window.__ax150)return;window.__ax150=true;
+var KEY='ax150wx';
+function state(){try{return localStorage.getItem(KEY)||'';}catch(e){return '';}}
+var WX=/ipwho\.is|ipapi\.co|open-meteo/i;
+function blocked(u){return WX.test(u||'')&&state()!=='on';}
+var of=window.fetch;
+window.fetch=function(u,o){
+var url=(typeof u==='string')?u:((u&&u.url)||'');
+if(blocked(url))return new Promise(function(res){res(new Response('{}',{status:200}));});
+return of.apply(this,arguments);
+};
+var ox=window.XMLHttpRequest.prototype.open;
+window.XMLHttpRequest.prototype.open=function(m,u){
+if(blocked(u))this.__axb=1;
+return ox.apply(this,arguments);
+};
+var os=window.XMLHttpRequest.prototype.send;
+window.XMLHttpRequest.prototype.send=function(){
+if(this.__axb){this.__axb=0;return;}
+return os.apply(this,arguments);
+};
+function note(){
+if(state()==='on')return;
+var h=null;
+var els=document.querySelectorAll('body *');
+for(var i=0;i<els.length;i++){
+var el=els[i];
+if(el.children.length)continue;
+var tx=(el.textContent||'').trim();
+if(tx==='Conditions'||(tx.indexOf('Conditions')===0&&tx.length<30)){h=el;break;}
+}
+if(!h)return;
+var box=h.parentNode;
+if(!box||box.querySelector('#ax150note'))return;
+var d=document.createElement('div');
+d.id='ax150note';
+d.style.cssText='margin:8px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(0,194,214,.35);background:rgba(0,194,214,.06);color:#9fb6d4;font-size:.7rem;line-height:1.6';
+if(state()===''){
+d.innerHTML='🌤 Weather is <b>off</b> by default — enabling sends your approximate city (via IP) to a third-party service.'
++'<div style="display:flex;gap:8px;margin-top:8px">'
++'<button id="ax150on" style="flex:1;padding:8px;border-radius:10px;border:1px solid rgba(63,214,122,.4);background:rgba(63,214,122,.12);color:#3fd67a;font-weight:800;font-size:.68rem">Enable weather</button>'
++'<button id="ax150off" style="flex:1;padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#8a94a3;font-weight:700;font-size:.68rem">Keep off</button></div>';
+}else{
+d.innerHTML='🌤 Weather off · <a id="ax150on2" href="#" style="color:#7ee6f2;font-weight:800">Turn on</a>';
+}
+box.insertBefore(d,h.nextSibling);
+var on=document.getElementById('ax150on')||document.getElementById('ax150on2');
+if(on)on.onclick=function(e){
+e.preventDefault();
+try{localStorage.setItem(KEY,'on');}catch(err){}
+location.reload();
+};
+var off=document.getElementById('ax150off');
+if(off)off.onclick=function(){
+try{localStorage.setItem(KEY,'off');}catch(err){}
+d.innerHTML='🌤 Weather off · <a id="ax150on3" href="#" style="color:#7ee6f2;font-weight:800">Turn on</a>';
+var a=document.getElementById('ax150on3');
+if(a)a.onclick=function(ev){
+ev.preventDefault();
+try{localStorage.setItem(KEY,'on');}catch(err){}
+location.reload();
+};
+};
+}
+note();
+setInterval(note,1500);
+})();
