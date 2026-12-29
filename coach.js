@@ -1088,3 +1088,23 @@ location.reload();
 note();
 setInterval(note,1500);
 })();
+/* ===== AXIUM v151: LANDING-ONLY SECTIONS ===== */
+(function(){
+if(window.__ax151)return;window.__ax151=true;
+function vis(el){
+if(!el)return false;
+if(el.getClientRects().length>0)return true;
+return el.offsetParent!==null;
+}
+function tick(){
+var land=vis(document.getElementById('enter-dashboard'));
+var ids=['ax141sec','ax148section'];
+for(var i=0;i<ids.length;i++){
+var s=document.getElementById(ids[i]);
+if(s)s.style.display=land?'':'none';
+}
+}
+tick();
+setInterval(tick,700);
+window.addEventListener('scroll',tick,{passive:true});
+})();
