@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>OG Maker</title></head>
+<body style="margin:0;background:#0b1220;color:#eaf6ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px">
+<canvas id="c" width="1200" height="630" style="max-width:100%;border-radius:12px"></canvas>
+<button id="dl" style="padding:12px 22px;border-radius:12px;border:0;background:#3fd67a;color:#06281a;font-weight:800;font-size:1rem">Download og.png</button>
+<script>
+var c=document.getElementById('c'),x=c.getContext('2d');
+var g=x.createLinearGradient(0,0,1200,630);
+g.addColorStop(0,'#0b1220');g.addColorStop(1,'#0e1a30');
+x.fillStyle=g;x.fillRect(0,0,1200,630);
+var r=x.createRadialGradient(600,300,50,600,300,520);
+r.addColorStop(0,'rgba(0,194,214,.18)');r.addColorStop(1,'rgba(0,194,214,0)');
+x.fillStyle=r;x.fillRect(0,0,1200,630);
+x.strokeStyle='rgba(123,181,255,.35)';x.lineWidth=3;x.strokeRect(24,24,1152,582);
+x.strokeStyle='#7ee6f2';x.lineWidth=6;x.beginPath();
+x.moveTo(600,150);x.lineTo(650,170);x.lineTo(650,215);x.quadraticCurveTo(650,255,600,272);x.quadraticCurveTo(550,255,550,215);x.lineTo(550,170);x.closePath();x.stroke();
+x.fillStyle='#7ee6f2';x.beginPath();x.arc(600,212,10,0,7);x.fill();
+x.fillStyle='#eaf6ff';x.font='800 96px system-ui,Segoe UI,sans-serif';x.textAlign='center';
+try{x.letterSpacing='18px';}catch(e){}
+x.fillText('AXIUM',600,392);
+x.fillStyle='#3fd67a';x.fillRect(480,420,240,6);
+x.fillStyle='#7bb5ff';x.font='700 44px system-ui,Segoe UI,sans-serif';
+x.fillText('Grow with AXIUM',600,492);
+x.fillStyle='#9fb6d4';x.font='600 30px system-ui,Segoe UI,sans-serif';
+x.fillText('100% on-device · No account · No tracking',600,556);
+document.getElementById('dl').onclick=function(){
+var a=document.createElement('a');
+a.download='og.png';
+a.href=c.toDataURL('image/png');
+a.click();
+};
+</script>
+</body></html>
