@@ -1,18 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://farmandechmosh-creator.github.io/AXIUM-/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://farmandechmosh-creator.github.io/AXIUM-/about.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://farmandechmosh-creator.github.io/AXIUM-/privacy.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.4</priority>
-  </url>
+  <url><loc>https://farmandechmosh-creator.github.io/AXIUM-/</loc><lastmod>2026-12-30</lastmod><priority>1.0</priority></url>
+  <url><loc>https://farmandechmosh-creator.github.io/AXIUM-/about.html</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://farmandechmosh-creator.github.io/AXIUM-/pricing.html</loc><lastmod>2026-12-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://farmandechmosh-creator.github.io/AXIUM-/faq.html</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://farmandechmosh-creator.github.io/AXIUM-/privacy.html</loc><lastmod>2026-12-30</lastmod><priority>0.7</priority></url>
+  <url><loc>https://farmandechmosh-creator.github.io/AXIUM-/terms.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
+  <url><loc>https://farmandechmosh-creator.github.io/AXIUM-/feedback.html</loc><lastmod>2026-12-30</lastmod><priority>0.6</priority></url>
 </urlset>
