@@ -1,27 +1,69 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><title>OG Maker</title></head>
-<body style="margin:0;background:#0b1220;color:#eaf6ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px">
-<canvas id="c" width="1200" height="630" style="max-width:100%;border-radius:12px"></canvas>
-<button id="dl" style="padding:12px 22px;border-radius:12px;border:0;background:#3fd67a;color:#06281a;font-weight:800;font-size:1rem">Download og.png</button>
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>OG Maker v2</title></head>
+<body style="margin:0;background:#070d18;color:#eaf6ff;font-family:system-ui;display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px">
+<canvas id="c" width="1200" height="630" style="max-width:100%;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.6)"></canvas>
+<button id="dl" style="padding:12px 26px;border-radius:12px;border:0;background:#3fd67a;color:#06281a;font-weight:800;font-size:1rem;cursor:pointer">Download og.png</button>
 <script>
 var c=document.getElementById('c'),x=c.getContext('2d');
+function rr(px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();}
+/* background depth */
 var g=x.createLinearGradient(0,0,1200,630);
-g.addColorStop(0,'#0b1220');g.addColorStop(1,'#0e1a30');
+g.addColorStop(0,'#0a1120');g.addColorStop(.55,'#0c1626');g.addColorStop(1,'#0e1c30');
 x.fillStyle=g;x.fillRect(0,0,1200,630);
-var r=x.createRadialGradient(600,300,50,600,300,520);
-r.addColorStop(0,'rgba(0,194,214,.18)');r.addColorStop(1,'rgba(0,194,214,0)');
-x.fillStyle=r;x.fillRect(0,0,1200,630);
-x.strokeStyle='rgba(123,181,255,.35)';x.lineWidth=3;x.strokeRect(24,24,1152,582);
-x.strokeStyle='#7ee6f2';x.lineWidth=6;x.beginPath();
-x.moveTo(600,150);x.lineTo(650,170);x.lineTo(650,215);x.quadraticCurveTo(650,255,600,272);x.quadraticCurveTo(550,255,550,215);x.lineTo(550,170);x.closePath();x.stroke();
-x.fillStyle='#7ee6f2';x.beginPath();x.arc(600,212,10,0,7);x.fill();
-x.fillStyle='#eaf6ff';x.font='800 96px system-ui,Segoe UI,sans-serif';x.textAlign='center';
-try{x.letterSpacing='18px';}catch(e){}
-x.fillText('AXIUM',600,392);
-x.fillStyle='#3fd67a';x.fillRect(480,420,240,6);
-x.fillStyle='#7bb5ff';x.font='700 44px system-ui,Segoe UI,sans-serif';
-x.fillText('Grow with AXIUM',600,492);
-x.fillStyle='#9fb6d4';x.font='600 30px system-ui,Segoe UI,sans-serif';
-x.fillText('100% on-device · No account · No tracking',600,556);
+var r1=x.createRadialGradient(600,240,40,600,240,460);
+r1.addColorStop(0,'rgba(0,194,214,.20)');r1.addColorStop(1,'rgba(0,194,214,0)');
+x.fillStyle=r1;x.fillRect(0,0,1200,630);
+x.fillStyle='rgba(255,255,255,.035)';
+for(var gx=40;gx<1200;gx+=40)for(var gy=40;gy<630;gy+=40)x.fillRect(gx,gy,1.5,1.5);
+/* frame + corner ticks */
+x.strokeStyle='rgba(123,181,255,.25)';x.lineWidth=2;x.strokeRect(30,30,1140,570);
+x.strokeStyle='#7ee6f2';x.lineWidth=4;
+var T=[[30,30,1,1],[1170,30,-1,1],[30,600,1,-1],[1170,600,-1,-1]];
+for(var i=0;i<4;i++){var t=T[i];x.beginPath();x.moveTo(t[0]+26*t[2],t[1]);x.lineTo(t[0],t[1]);x.lineTo(t[0],t[1]+26*t[3]);x.stroke();}
+/* shield with glow + lock */
+x.save();
+x.shadowColor='rgba(126,230,242,.75)';x.shadowBlur=34;
+var sg=x.createLinearGradient(540,120,660,290);
+sg.addColorStop(0,'#7ee6f2');sg.addColorStop(1,'#3fd67a');
+x.strokeStyle=sg;x.lineWidth=7;x.lineJoin='round';
+x.beginPath();
+x.moveTo(600,120);x.lineTo(664,146);x.lineTo(664,208);
+x.quadraticCurveTo(664,262,600,288);
+x.quadraticCurveTo(536,262,536,208);x.lineTo(536,146);x.closePath();x.stroke();
+x.shadowBlur=0;
+x.fillStyle='#7ee6f2';x.beginPath();x.arc(600,196,11,0,7);x.fill();
+rr(592,204,16,26,7);x.fill();
+x.restore();
+/* wordmark */
+x.textAlign='center';
+try{x.letterSpacing='26px';}catch(e){}
+x.fillStyle='#eaf6ff';
+x.shadowColor='rgba(126,230,242,.35)';x.shadowBlur=24;
+x.font='800 104px system-ui,Segoe UI,sans-serif';
+x.fillText('AXIUM',613,404);
+x.shadowBlur=0;
+try{x.letterSpacing='0px';}catch(e){}
+var ug=x.createLinearGradient(450,0,750,0);
+ug.addColorStop(0,'rgba(63,214,122,0)');ug.addColorStop(.5,'#3fd67a');ug.addColorStop(1,'rgba(63,214,122,0)');
+x.fillStyle=ug;x.fillRect(450,432,300,6);
+/* tagline */
+try{x.letterSpacing='8px';}catch(e){}
+x.fillStyle='#7bb5ff';x.font='600 40px system-ui,Segoe UI,sans-serif';
+x.fillText('Grow with AXIUM',604,500);
+try{x.letterSpacing='0px';}catch(e){}
+/* trust pills */
+var pills=['100% on-device','No account','No tracking'];
+x.font='700 24px system-ui,Segoe UI,sans-serif';
+var ws=[],tot=0;
+for(var p=0;p<3;p++){ws[p]=x.measureText(pills[p]).width;tot+=ws[p]+52+(p<2?18:0);}
+var px=600-tot/2;
+for(var q=0;q<3;q++){
+var w=ws[q]+52;
+x.fillStyle='rgba(63,214,122,.10)';x.strokeStyle='rgba(63,214,122,.45)';x.lineWidth=2;
+rr(px,540,w,46,23);x.fill();x.stroke();
+x.fillStyle='#7ae8b0';x.fillText(pills[q],px+w/2,571);
+px+=w+18;
+}
+/* download */
 document.getElementById('dl').onclick=function(){
 var a=document.createElement('a');
 a.download='og.png';
